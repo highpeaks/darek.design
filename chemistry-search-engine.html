@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chemistry search engine | Darek Bittner</title>
+  <meta name="description" content="Launching a search engine to supercharge Ginkgo Bioworks' tech sales pipeline.">
+  <link rel="canonical" href="https://darek.design/chemistry-search-engine">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chemistry search engine | Darek Bittner">
+  <meta property="og:description" content="Launching a search engine to supercharge Ginkgo Bioworks' tech sales pipeline.">
+  <meta property="og:url" content="https://darek.design/chemistry-search-engine">
+  <meta property="og:image" content="https://darek.design/images/share/chemistry-search-engine.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icons/favicon.png">
+  <link rel="preload" href="fonts/cabin-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="./">Darek Bittner</a>
+      <button class="icon-button open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main" hidden>
+      <div class="menu-top">
+        <p>Menu</p>
+        <button class="icon-button close-menu" type="button" aria-label="Close menu"></button>
+      </div>
+      <ul>
+        <li><a href="./"><img src="images/icons/home.svg" width="24" height="24" alt="">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/darek-bittner/" target="_blank" rel="noopener"><img class="linkedin" src="images/icons/linkedin.png" width="20" height="20" alt="">LinkedIn<img src="images/icons/external-small.svg" width="16" height="16" alt="(opens in a new tab)"></a></li>
+      </ul>
+      <h2>Case studies</h2>
+      <ul>
+        <li><a href="design-system">Robot design system</a></li>
+        <li><a href="drive-controls">Drive controls for heavy machinery</a></li>
+        <li><a href="chemistry-search-engine" aria-current="page">Chemistry search engine</a></li>
+        <li><a href="liquid-handling-robot">Liquid handling robot controller</a></li>
+        <li><a href="foundry-catalog">Foundry service catalog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="case">
+    <h1>Chemistry search engine</h1>
+    <p class="intro">Launching a new search engine to supercharge Ginkgo’s tech sales pipeline</p>
+    <figure class="figure tight">
+      <div class="row joined">
+        <img src="images/chemistry-search-engine/search-results.webp" width="888" height="575" alt="Search results for indican, with similar molecules listed below" style="--w: 444px" loading="lazy">
+        <img src="images/chemistry-search-engine/molecule-details.webp" width="888" height="575" alt="Details page for indican, with key metrics and related projects" style="--w: 444px" loading="lazy">
+      </div>
+    </figure>
+
+    <section>
+      <h2>Design challenge</h2>
+      <h3>A quick intro to Ginkgo Bioworks</h3>
+      <ul>
+        <li>Ginkgo runs R&amp;D projects for customers (our customers outsource R&amp;D projects to us)</li>
+        <li>Unlike most contract research organizations, we retain IP rights to the scientific assets we create on behalf of customers</li>
+        <li>We brand this biological IP as “codebase”</li>
+        <li>Codebase lets us execute future projects cheaper and faster, building off learnings from past experiments</li>
+        <li>The technical sales team leverages codebase to scope and sell new projects - they figure out what Ginkgo is good at and sell more of that</li>
+      </ul>
+      <h3>Access to biological codebase was limiting our technical sales team</h3>
+      <p>From past user research, I knew the technical sales team was struggling to leverage codebase and sell deals:</p>
+      <ul class="follows">
+        <li>Scientists share most insights via slide decks, spreadsheets, and in meetings (institutional knowledge)</li>
+        <li>Scientists weren’t capturing and recording insights at the summary level required by the technical sales team</li>
+        <li>Lack of access to codebase was slowing down the tech sales pipeline, hurting Ginkgo’s deal conversion rate</li>
+      </ul>
+      <h3>I joined a team committed to solving this problem</h3>
+      <ul>
+        <li>I joined up with 4 engineers, a Product Manager, and Engineering Manager</li>
+        <li>They had a proof of concept on how to make novel connections across Ginkgo data objects</li>
+        <li>They needed help understanding how to turn their proof of concept into a user-centered product</li>
+        <li>My starting point was this proof of concept Python script:</li>
+      </ul>
+    </section>
+    <figure class="figure tight">
+      <img src="images/chemistry-search-engine/proof-of-concept.webp" width="800" height="444" alt="Basic web form titled Search codebase, with query, job name and description fields" style="--w: 400px" loading="lazy">
+      <figcaption>My starting point was this proof of concept Python script. Users could enter a search query and the script would return an HTML file</figcaption>
+    </figure>
+
+    <section>
+      <h2>Actions taken</h2>
+      <h3>I documented my initial learning goals and got buy in from the team</h3>
+      <p>I wrote up a design brief proposing a UX project with the following learning goals:</p>
+      <ul class="follows">
+        <li>What is the most valuable codebase to make searchable for tech scoping?</li>
+        <li>At what level of detail do they need to see information?</li>
+        <li>What are the organizing principles for this new software product?</li>
+        <li>When do they need to compare across information vs dive deep into a single thing?</li>
+        <li>What will users do with this information once they find it? (need specifics)</li>
+      </ul>
+      <h3>I took the team’s ideas and converted them into diagrams and wire-flows</h3>
+      <ul>
+        <li>I was joining a team who already had a proof of concept</li>
+        <li>I wanted to set the stage for a collaborative working relationship &amp; demonstrate my approach to UX</li>
+        <li>I collected ideas from my teammates and converted them into a whiteboard full of low-fidelity diagrams</li>
+        <li>I facilitated a mini-workshop and encouraged the team to react to the whiteboard</li>
+        <li>This was a productive session that resulted in a tangible artifact we could all stand behind</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/brainstorm-grid.webp" width="1776" height="577" alt="Grid of sticky notes sorting ideas by data type, such as molecules, pathways and projects" style="--w: 888px" loading="lazy">
+        <img src="images/chemistry-search-engine/wire-flow.webp" width="1600" height="1224" alt="Wire-flow linking a home screen to search results and detail pages" style="--w: 800px" loading="lazy">
+        <figcaption>Initial brainstorm. I channeled the team’s creativity and turned it into something concrete we could all react to</figcaption>
+      </figure>
+      <h3>I made a clickable prototype featuring low-fidelity wireframes</h3>
+      <ul>
+        <li>I needed something I could put in front of users. I wanted an interactive prototype they could click through and react to</li>
+        <li>I opted for wireframes because I wanted participants to understand these were still rough ideas</li>
+      </ul>
+      <figure class="figure tight joined">
+        <img src="images/chemistry-search-engine/wireframe-1-search.webp" width="1651" height="964" alt="Wireframe: search home page" style="--w: 888px" loading="lazy">
+        <img src="images/chemistry-search-engine/wireframe-2-results.webp" width="1651" height="964" alt="Wireframe: search results grouped by molecules, projects and pathways" style="--w: 888px" loading="lazy">
+        <img src="images/chemistry-search-engine/wireframe-3-molecule-panel.webp" width="1651" height="964" alt="Wireframe: results with a molecule selected and its details in a side panel" style="--w: 888px" loading="lazy">
+        <img src="images/chemistry-search-engine/wireframe-4-project-panel.webp" width="1651" height="964" alt="Wireframe: results with a project selected and its details in a side panel" style="--w: 888px" loading="lazy">
+        <img src="images/chemistry-search-engine/wireframe-5-project-page.webp" width="1651" height="964" alt="Wireframe: full project page" style="--w: 888px" loading="lazy">
+        <img src="images/chemistry-search-engine/wireframe-6-molecule-page.webp" width="1651" height="964" alt="Wireframe: full molecule page" style="--w: 888px" loading="lazy">
+      </figure>
+      <h3>I tested the wireframes with target users</h3>
+      <ul>
+        <li>I recruited 5 participants, all from the tech sales team, with a mix of tenure at the company</li>
+        <li>I gave participants an open-ended task and encouraged them to free-explore the wireframes</li>
+        <li>I encouraged them to think out loud as they worked through the wireframes</li>
+        <li>I prepared a series of questions to cover topics they may have missed during the free-explore</li>
+        <li>I encouraged engineers to join - at least 1 engineer sat in on every session (the PM joined each session)</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/remote-interview.webp" width="1200" height="682" alt="Video call with a participant looking at the search results wireframe" style="--w: 600px" loading="lazy">
+        <figcaption>Remote interview with a target user</figcaption>
+      </figure>
+      <h3>I converted the research findings into actionable recommendations</h3>
+      <ul>
+        <li>I rewatched each recording, highlighted, and tagged quotes (using Dovetail)</li>
+        <li>I clustered highlights and tags into themes</li>
+        <li>I labelled &amp; wrote a brief synopsis for each theme</li>
+        <li>I typed this all up into a report to share with the team</li>
+        <li>I used the report to advocate for delivering the highest value features first</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/research-report.webp" width="684" height="845" alt="List of findings, grouped into overall, big opportunities, usability issues and search expectations" style="--w: 270px" loading="lazy">
+        <figcaption>Snapshot of the final research report</figcaption>
+      </figure>
+      <h3>I delivered high-fidelity mocks over the course of several sprints</h3>
+      <ul>
+        <li>I kept my mockups ~2 weeks ahead of the developers’ implementation pace, designing for their next sprint’s epic</li>
+        <li>The mockups helped us uncover and fix edge cases as early as possible</li>
+        <li>They also helped the PM and devs clarify uncertainties around scope of epics &amp; tickets</li>
+        <li>I annotated the mockups to highlight important decisions</li>
+        <li>I leveraged our new Ginkgo design system, built on top of MUI and Material Design</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/mockup-home.webp" width="1200" height="750" alt="High-fidelity mockup of the home page" style="--w: 600px" loading="lazy">
+        <img src="images/chemistry-search-engine/mockup-results.webp" width="1640" height="1387" alt="High-fidelity mockup of search results, annotated with proposed behavior" style="--w: 820px" loading="lazy">
+        <img src="images/chemistry-search-engine/mockup-details.webp" width="1200" height="928" alt="High-fidelity mockup of a molecule's details, annotated with proposed behavior" style="--w: 600px" loading="lazy">
+      </figure>
+      <h3>I used the designs to build consensus amongst the team</h3>
+      <ul>
+        <li>I held a bi-weekly design review meeting</li>
+        <li>The whole team engaged in async discussions via the Figma comments</li>
+        <li>These discussions helped us reach consensus around what we intended to release next</li>
+        <li>Good communication kept the team moving fast!</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/design-comments.webp" width="1283" height="1051" alt="Design file covered in comments and annotations from the team" style="--w: 800px" loading="lazy">
+        <figcaption>The designs fueled spirited discussions and eventually team alignment</figcaption>
+      </figure>
+      <h3>I collaborated with the PM to create user adoption dashboards</h3>
+      <ul>
+        <li>The developers helped us integrate the application with Fullstory</li>
+        <li>We created metrics to track common task flows, app usage, and web vitals</li>
+        <li>We had a Fullstory dashboard ready to go prior to product launch</li>
+      </ul>
+      <h3>The team agreed upon a rubric for prioritizing design and tech debt</h3>
+      <ul>
+        <li>We wanted to leave sufficient room in each sprint to fix known technical and usability issues</li>
+        <li>We decided to spend 20% of each sprint fixing “product flaws”</li>
+        <li>We agreed upon the RICE model for scoring product flaws</li>
+        <li>The whole team was encouraged to write tickets and assign scores, top issues were pulled into the next sprint</li>
+        <li>This ended up being a great process for rapid iteration and staying on top of product debt</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/scoring-rubric.webp" width="1600" height="965" alt="Scoring rubrics for bugs, UX debt and data quality, based on reach, impact, confidence and effort" style="--w: 800px" loading="lazy">
+      </figure>
+      <h3>We ran user testing on our initial set of features</h3>
+      <ul>
+        <li>I worked with Ginkgo’s dedicated user researcher on a quick round of user testing</li>
+        <li>I helped her identify tasks and participants</li>
+        <li>She ran the testing and hosted a collaborative synthesis session with the engineers &amp; PM</li>
+        <li>We tested the app with 5 participants from the tech sales team</li>
+        <li>I got to observe the testing and take notes without the cognitive load of facilitating sessions (so nice!)</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/impact-effort-matrix.webp" width="1200" height="1199" alt="Sticky notes arranged on a chart of impact against effort" style="--w: 600px" loading="lazy">
+      </figure>
+      <h3>We used the holiday quiet period to fix ALL the usability issues</h3>
+      <ul>
+        <li>We used the slow period leading up to the winter holidays to fix every pain point uncovered by the user testing</li>
+        <li>I worked 1:1 with the developers for small tweaks and made mockups for big fixes</li>
+      </ul>
+      <h3>I ran a survey to benchmark user satisfaction</h3>
+      <ul>
+        <li>I waited a few weeks to give people the chance to use the new app</li>
+        <li>I looked at our user adoption dashboard to target and recruit participants</li>
+        <li>The goal of the survey was to establish a baseline user satisfaction metric</li>
+        <li>2 survey questions were from UX-Lite</li>
+        <li>4 questions were from our UX team’s “product pulse” survey</li>
+        <li>~1/5th of the tech sales team responded to the survey (n=12)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Outcomes</h2>
+      <h3>We received positive initial satisfaction scores 🎉</h3>
+      <ul>
+        <li>Those who used the application said it improved their efficiency</li>
+        <li>We have a small user population, but they scope and sell enormous deals. Ginkgo needs this team to run as efficiently as possible</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/survey-easy-to-use.webp" width="1200" height="675" alt="Survey of 3 users, &quot;Codebase Assets is easy to use&quot;: two scored it 7 out of 7 and one scored it 5" style="--w: 600px" loading="lazy">
+        <img src="images/chemistry-search-engine/survey-efficiency.webp" width="1200" height="675" alt="Survey of 3 users, &quot;Codebase Assets has improved my efficiency&quot;: two scored it 5 out of 7 and one scored it 6" style="--w: 600px" loading="lazy">
+      </figure>
+      <h3>We got confirmation on the highest value thing to work on next</h3>
+      <ul>
+        <li>The most cited issues from the survey confirmed feedback we received from other sources</li>
+        <li>Our MVP supported search for 1 type of codebase (small molecules.) Users were loud and clear, they needed to search for proteins and enzymes as well</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/survey-quality.webp" width="1200" height="674" alt="Survey of 3 users on improved quality of deliverables: two scored it 5 out of 7 and one scored it 4, asking for more enzyme data" style="--w: 600px" loading="lazy">
+        <img src="images/chemistry-search-engine/survey-information.webp" width="1200" height="674" alt="Survey of 3 users, &quot;I found all the information I was looking for&quot;: two scored it 5 out of 7 and one scored it 3, asking for production scale and enzyme data" style="--w: 600px" loading="lazy">
+        <img src="images/chemistry-search-engine/survey-functions.webp" width="1200" height="675" alt="Survey of 3 users on whether the functions meet their needs: two scored it 5 out of 7 and one scored it 3" style="--w: 600px" loading="lazy">
+      </figure>
+      <h3>I was surprised to learn not many people had used the software “as part of their work” 😬</h3>
+      <ul>
+        <li>Only 3 of 12 respondents said they used the app “as part of their work”</li>
+        <li>All of these people had visited the app (I reviewed their sessions using Fullstory)</li>
+        <li>Most non-users said they “know about the app, but haven’t tried it yet”</li>
+        <li>The PM and I used this information to increase our focus on driving user retention, finding ways to get users into the application and keep them coming back</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/survey-usage.webp" width="1200" height="673" alt="Pie chart of 12 responses: 25% have used Codebase Assets as part of their work and 75% have not" style="--w: 600px" loading="lazy">
+        <img src="images/chemistry-search-engine/survey-barriers.webp" width="1200" height="674" alt="Bar chart of what stops 9 non-users. The top answer, from 5 people, is knowing about it but not having tried it yet." style="--w: 600px" loading="lazy">
+      </figure>
+      <h3>I used the survey findings to advocate for getting rid of adoption blockers</h3>
+      <ul>
+        <li>We knew the sales team needed to search for more types of codebase than our initial MVP allowed</li>
+        <li>I advocated for the research findings and the PM shifted our strategy for the next handful of sprints</li>
+        <li>We spent the next quarter focusing on delivering protein and enzyme search (our biggest adoption blocker)</li>
+        <li>Early signs show an uptick in page views and retention, but it’s too soon to tell (at the time of this writing)</li>
+      </ul>
+      <h3>There’s no such thing as a “finished” product</h3>
+      <ul>
+        <li>I’m proud of our team’s accomplishments to date!</li>
+        <li>I plan to continue with incremental deliveries, fixing usability issues, and measuring user satisfaction over time</li>
+        <li>By the end of 2024, we want 80% of the sales team using the app at least 2 times per month</li>
+        <li>We also have an ambitious KPI around improving end user satisfaction (measured by survey scores)</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/chemistry-search-engine/codebase-assets-home.webp" width="1394" height="1050" alt="The finished Codebase Assets home page, with one search box for small molecules, enzymes and proteins" style="--w: 800px" loading="lazy">
+      </figure>
+    </section>
+  </main>
+
+
+  <footer class="next">
+    <a href="liquid-handling-robot" aria-label="Next case study: Liquid handling robot controller">Next case study</a>
+  </footer>
+</body>
+</html>

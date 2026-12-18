@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid handling robot controller | Darek Bittner</title>
+  <meta name="description" content="Redesigning the software scientists at Ginkgo Bioworks use to set up liquid handling robots.">
+  <link rel="canonical" href="https://darek.design/liquid-handling-robot">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Liquid handling robot controller | Darek Bittner">
+  <meta property="og:description" content="Redesigning the software scientists at Ginkgo Bioworks use to set up liquid handling robots.">
+  <meta property="og:url" content="https://darek.design/liquid-handling-robot">
+  <meta property="og:image" content="https://darek.design/images/share/liquid-handling-robot.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icons/favicon.png">
+  <link rel="preload" href="fonts/cabin-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="./">Darek Bittner</a>
+      <button class="icon-button open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main" hidden>
+      <div class="menu-top">
+        <p>Menu</p>
+        <button class="icon-button close-menu" type="button" aria-label="Close menu"></button>
+      </div>
+      <ul>
+        <li><a href="./"><img src="images/icons/home.svg" width="24" height="24" alt="">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/darek-bittner/" target="_blank" rel="noopener"><img class="linkedin" src="images/icons/linkedin.png" width="20" height="20" alt="">LinkedIn<img src="images/icons/external-small.svg" width="16" height="16" alt="(opens in a new tab)"></a></li>
+      </ul>
+      <h2>Case studies</h2>
+      <ul>
+        <li><a href="design-system">Robot design system</a></li>
+        <li><a href="drive-controls">Drive controls for heavy machinery</a></li>
+        <li><a href="chemistry-search-engine">Chemistry search engine</a></li>
+        <li><a href="liquid-handling-robot" aria-current="page">Liquid handling robot controller</a></li>
+        <li><a href="foundry-catalog">Foundry service catalog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="case">
+    <h1>Liquid handling robot controller</h1>
+
+    <section>
+      <h2>Design challenge</h2>
+      <h3>A quick science lesson</h3>
+      <ul>
+        <li>For the sake of this case study, consider a biology experiment the act of mixing various liquids together and measuring the outcome</li>
+        <li>Scientists at Ginkgo use robots to mix tiny amounts of liquid inside containers. Containers typically have 96 or 384 wells, laid out in a grid</li>
+        <li>Inside each well is a sample of liquid that plays a role in the experiment. Samples can be DNA, cells, chemical reagents, controls, etc.</li>
+        <li>Scientists need to instruct robots when and where to mix each sample prior to running their experiment</li>
+      </ul>
+      <figure class="figure">
+        <video src="videos/robot-transferring-liquid.mp4" poster="videos/robot-transferring-liquid-poster.webp" width="600" height="338" style="--w: 600px" aria-label="A robot moving a row of pipette tips over a sample plate" autoplay muted loop playsinline></video>
+        <figcaption>Robot transferring liquid</figcaption>
+      </figure>
+      <h3>Ginkgo scientists need easy-to-use robots</h3>
+      <ul>
+        <li>For Ginkgo scientists, access to automation can be either a luxury or obstacle. New employees join as experts in their field (biology.) They aren’t necessarily experts at programming robots</li>
+        <li>The software used to control robots needs to be efficient with a low learning curve</li>
+        <li>If the software is too hard to use, scientists will opt to run experiments the ‘old fashioned way’ (by hand), which is slow and error prone</li>
+      </ul>
+      <h3>As Ginkgo scales, the business cost of inefficient software multiplies</h3>
+      <figure class="figure snug">
+        <img src="images/liquid-handling-robot/robot-use-chart.webp" width="1000" height="616" alt="Line chart of robot runs per month from 2015 to 2022, rising to a peak of more than 3,000 a month" style="--w: 800px" loading="lazy">
+        <figcaption>Scientists used robots more and more each month</figcaption>
+      </figure>
+      <h3>The old software wasn’t meeting their needs</h3>
+      <ul>
+        <li>The old software was built while Ginkgo was in its early-stage startup phase, there was no designer (or PM) at the time</li>
+        <li>Users were abandoning the software in favor of DIY workarounds, they weren’t tracking their experiments using Ginkgo systems</li>
+        <li>From prior research, we knew it took months before scientists could run their own experiments on the Ginkgo platform, this software was a big culprit</li>
+      </ul>
+      <div class="quotes">
+        <p>“The software provides the functionality you need to do your work, but the UI is not the most intuitive”</p>
+        <p>“It’s much faster and cheaper to do liquid transfers by hand if it’s small scale.”</p>
+        <p>“I find it frustrating to spend a lot of effort creating a beautiful liquid transfer only to find that I messed up.”</p>
+      </div>
+      <figure class="figure joined">
+        <img src="images/liquid-handling-robot/old-software.webp" width="1567" height="1165" alt="The old software: a crowded form with small grids, colored labels and many buttons" style="--w: 800px" loading="lazy">
+        <figcaption>The old software was confusing</figcaption>
+      </figure>
+      <h3>It was time for a redesign</h3>
+      <ul>
+        <li>The new design should require little to no training</li>
+        <li>The new design patterns must be flexible and extend to future use cases</li>
+        <li>Setting up an experiment for a robot should take less time than it takes to execute the same experiment at the lab bench</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Actions taken</h2>
+      <h3>We formed a team</h3>
+      <ul>
+        <li>I worked with 5 developers, 1 PM, and a PM/UX hybrid</li>
+        <li>The PM/UX person was considering a career change to UX. She led the discovery research that fed into this project, and contributed to most of the user research highlighted in this case study. I showed her the ropes and walked her through my UX process at every step. (She eventually transitioned to a full-on UX designer and took over this project for 2 more years)</li>
+      </ul>
+      <h3>Sketching helped me explore many ideas quickly</h3>
+      <figure class="figure snug">
+        <img src="images/liquid-handling-robot/sketches.webp" width="1067" height="800" alt="A stack of pencil sketches of interface layouts" style="--w: 800px" loading="lazy">
+        <figcaption>I used sketching to lay out the new interface and establish an information hierarchy</figcaption>
+      </figure>
+      <h3>Prototypes were a quick, cheap way to bring ideas to life</h3>
+      <figure class="figure snug">
+        <div>
+          <img src="images/liquid-handling-robot/prototype-1-operations.webp" width="1145" height="865" alt="Prototype: setting up sample operations with source and destination containers" style="--w: 800px" loading="lazy">
+          <img src="images/liquid-handling-robot/prototype-2-columns.webp" width="1121" height="851" alt="Prototype: source containers, destination containers and transfers in three columns" style="--w: 800px" loading="lazy">
+          <img src="images/liquid-handling-robot/prototype-3-select-wells.webp" width="1069" height="813" alt="Prototype: selecting wells on a plate" style="--w: 800px" loading="lazy">
+          <img src="images/liquid-handling-robot/prototype-4-setup-tool.webp" width="1093" height="826" alt="Prototype: choosing destination wells step by step" style="--w: 800px" loading="lazy">
+        </div>
+        <figcaption>Rapidly iterating through interaction and layout ideas</figcaption>
+      </figure>
+      <h3>I tested with paper prototypes for fast feedback</h3>
+      <ul>
+        <li>Once I was happy with the first round of designs I printed out each screen and showed them to 10 scientists over 2 rounds of feedback</li>
+        <li>I gave each user testing participant a marker and encouraged them to draw on top of the prototypes. I asked them to think out loud as they went through each screen</li>
+        <li>I also prepared some questions to probe their mental models and understand key concepts</li>
+      </ul>
+      <figure class="figure">
+        <img src="images/liquid-handling-robot/paper-prototype-transfer.webp" width="1312" height="758" alt="Two diagrams of wells moving between plates: the left moves one well, the right moves four columns" style="--w: 800px" loading="lazy">
+        <figcaption>Do scientists consider the right image 1 transfer, or 64?</figcaption>
+      </figure>
+      <h3>I evaluated other designs in the wild</h3>
+      <ul>
+        <li>Several participants pointed me towards a piece of software with a similar interaction (used for a different purpose)</li>
+        <li>They particularly liked the selection buttons at the bottom of the screen</li>
+        <li>I incorporated similar selection buttons in my prototypes</li>
+      </ul>
+      <figure class="figure snug">
+        <div class="row">
+          <img src="images/liquid-handling-robot/selection-buttons-inspiration.webp" width="1100" height="825" alt="Photo of another tool's screen, with small pattern buttons for selecting wells" style="--w: 408px" loading="lazy">
+          <img src="images/liquid-handling-robot/selection-buttons-design.webp" width="674" height="563" alt="New design with quadrant selection buttons above a grid of wells" style="--w: 408px" loading="lazy">
+        </div>
+        <figcaption>Users wanted a quick way to select “quadrants” of wells within each plate</figcaption>
+      </figure>
+      <h3>Working through the details was tricky</h3>
+      <ul>
+        <li>The hardest part was designing visual encodings for the sample selection widget</li>
+        <li>Each container well rendered at 16 x 16px and I needed to pack a lot of information into a small space</li>
+      </ul>
+      <figure class="figure">
+        <img src="images/liquid-handling-robot/well-states-legend.webp" width="668" height="716" alt="Legend of well states, such as empty, has sample, selected, error, warning, trashed and scheduled transfer" style="--w: 540px" loading="lazy">
+        <figcaption>Legend to keep track of all the possible states for a container well</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="images/liquid-handling-robot/well-encoding-1.webp" width="800" height="700" alt="Plate with one column of filled wells and one column marked with diamonds" style="--w: 400px" loading="lazy">
+        <img src="images/liquid-handling-robot/well-encoding-2.webp" width="800" height="700" alt="The same plate with the second column selected in pink and marked with octagons" style="--w: 400px" loading="lazy">
+        <img src="images/liquid-handling-robot/well-encoding-3.webp" width="800" height="700" alt="The same plate with the third column numbered 1 for a scheduled transfer" style="--w: 400px" loading="lazy">
+        <figcaption>Can scientists intuitively understand the visual language?</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="images/liquid-handling-robot/scrapped-design.webp" width="474" height="316" alt="Ten well symbols, with two similar ones marked as too easy to confuse" style="--w: 400px" loading="lazy">
+        <figcaption>I scrapped this design, it was too slow to read and determine the difference</figcaption>
+      </figure>
+      <h3>Dev handoff was a collaborative process</h3>
+      <ul>
+        <li>The engineers shared feedback on technical feasibility and used the designs to inform their data models</li>
+        <li>One of the engineers built the original software and was eager for the opportunity to improve it</li>
+        <li>The PMs participated in each round of user testing</li>
+        <li>We all worked together to solve for unexpected edge cases uncovered during coding</li>
+      </ul>
+      <h3>We ran hallway testing to catch any last-minute issues</h3>
+      <ul>
+        <li>I suggested we run hallway testing and helped write an interview guide</li>
+        <li>The PM and an engineer paired up to run the testing (I couldn’t attend that day)</li>
+        <li>Together they intercepted 17 scientists in the cafeteria</li>
+        <li>The hallway testing resulted in numerous improvements prior to launching the MVP</li>
+      </ul>
+      <figure class="figure">
+        <img src="images/liquid-handling-robot/hallway-testing.webp" width="800" height="1070" alt="A software engineer wearing a mask gives two thumbs up in the cafeteria, beside snacks and drinks" style="--w: 400px" loading="lazy">
+        <figcaption>Ryan, a software engineer, in the cafeteria exchanging snacks for user tests</figcaption>
+      </figure>
+      <h3>We benchmarked the old UX vs the new MVP</h3>
+      <ul>
+        <li>My teammate (the PM/UX’er) identified 3 critical tasks to be our benchmark KPIs</li>
+        <li>She ran a benchmarking study with 8 participants</li>
+        <li>She timed the same task on the old UI vs the new UI</li>
+        <li>She did not offer assistance, ask questions, or encourage participants to think out loud for this style of testing</li>
+        <li>I helped her with the data analysis</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Outcomes</h2>
+      <h3>Benchmarking showed big improvements</h3>
+      <ul>
+        <li>We were thrilled with the improvements for task 1 and task 2</li>
+        <li>We were surprised just how much the MVP outperformed the old UI in task 3. (Task 3 required some manual clicking in the MVP that we later automated away)</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/liquid-handling-robot/benchmark-chart.webp" width="850" height="537" alt="Bar chart of average task time before and after. Task 1 fell from about 100 to 15 seconds, task 2 from about 360 to 35, and task 3 from about 260 to 85." style="--w: 800px" loading="lazy">
+      </figure>
+      <figure class="figure tight">
+        <img src="images/liquid-handling-robot/new-software.webp" width="1600" height="1017" alt="The new Liquid Transfer Setup screen, with sources, destinations and transfers in three columns" style="--w: 800px" loading="lazy">
+      </figure>
+      <div class="quotes">
+        <p>“It’s especially good for new people who haven’t used liquid transfer before. It’s faster for them to catch up”</p>
+        <p>“This was super easy”</p>
+        <p>“I tried using it without any documentation, which is my idea of good software. It didn’t take me long to figure it out”</p>
+      </div>
+      <div class="quotes">
+        <p>Ginkgo scientists execute these tasks hundreds to thousands of times per day. This had a huge impact on the company’s bottom line.</p>
+      </div>
+      <h3>I handed the project off to a fellow designer who continued to iterate and improve upon the MVP</h3>
+      <ul>
+        <li>One of the PMs for this project ended up switching careers to UX</li>
+        <li>I encouraged her to continue on this project in her new UX role</li>
+        <li>I offered plenty of support and guidance as she encountered new design challenges. I’m very proud of the amazing designs she later created</li>
+        <li>The development team spent the next 2 years delivering powerful new features on top of the design patterns I established</li>
+      </ul>
+    </section>
+  </main>
+
+
+  <footer class="next">
+    <a href="foundry-catalog" aria-label="Next case study: Foundry service catalog">Next case study</a>
+  </footer>
+</body>
+</html>

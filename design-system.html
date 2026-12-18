@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot design system | Darek Bittner</title>
+  <meta name="description" content="How Darek Bittner took Pickle Robot's interface from engineer-operated to operator-ready with a new design system.">
+  <link rel="canonical" href="https://darek.design/design-system">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Robot design system | Darek Bittner">
+  <meta property="og:description" content="How Darek Bittner took Pickle Robot's interface from engineer-operated to operator-ready with a new design system.">
+  <meta property="og:url" content="https://darek.design/design-system">
+  <meta property="og:image" content="https://darek.design/images/share/design-system.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icons/favicon.png">
+  <link rel="preload" href="fonts/cabin-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="./">Darek Bittner</a>
+      <button class="icon-button open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main" hidden>
+      <div class="menu-top">
+        <p>Menu</p>
+        <button class="icon-button close-menu" type="button" aria-label="Close menu"></button>
+      </div>
+      <ul>
+        <li><a href="./"><img src="images/icons/home.svg" width="24" height="24" alt="">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/darek-bittner/" target="_blank" rel="noopener"><img class="linkedin" src="images/icons/linkedin.png" width="20" height="20" alt="">LinkedIn<img src="images/icons/external-small.svg" width="16" height="16" alt="(opens in a new tab)"></a></li>
+      </ul>
+      <h2>Case studies</h2>
+      <ul>
+        <li><a href="design-system" aria-current="page">Robot design system</a></li>
+        <li><a href="drive-controls">Drive controls for heavy machinery</a></li>
+        <li><a href="chemistry-search-engine">Chemistry search engine</a></li>
+        <li><a href="liquid-handling-robot">Liquid handling robot controller</a></li>
+        <li><a href="foundry-catalog">Foundry service catalog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="case wide">
+    <!-- Showcase. The sample words are pictures because their font (Aeonik) is licensed and can't be shared here. -->
+    <div class="showcase">
+      <p class="showcase-title">Pickle Robot Design System</p>
+      <div class="tile">
+        <div class="brand-grid" role="img" aria-label="Pickle Robot brand colors: bright green and blue">
+          <i style="background: #69ff47"></i><i><img src="images/design-system/labels/brand-p.png" width="29" height="48" alt=""></i>
+          <i><img src="images/design-system/labels/brand-robot.png" width="64" height="32" alt=""></i><i style="background: #003ec4"></i>
+        </div>
+      </div>
+      <div class="tile stack heading-tile">
+        <picture>
+          <source media="(max-width: 799px)" srcset="images/design-system/labels/heading-sample-phone.png" width="302" height="192">
+          <img src="images/design-system/labels/heading-sample.png" width="1088" height="58" alt="Heading style: Physical AI for supply chain automation">
+        </picture>
+        <img src="images/design-system/labels/h1-label.png" width="30" height="32" alt="h1">
+      </div>
+      <div class="tile short">
+        <div class="swatches" role="img" aria-label="Accent colors: lime, orange, pink and purple">
+          <i style="background: #ceff80"></i><i style="background: #f17d00"></i><i style="background: #ec005f"></i><i style="background: #b654fc"></i>
+        </div>
+      </div>
+      <div class="tile elevation-tile">
+        <div class="elevation-card"><img src="images/design-system/labels/elevation-label.png" width="208" height="32" alt="Elevation: low"></div>
+        <div class="elevation-text">
+          <picture>
+            <source media="(max-width: 799px)" srcset="images/design-system/labels/body-sample-phone.png" width="302" height="64">
+            <img src="images/design-system/labels/body-sample.png" width="352" height="32" alt="Body style: Open the door &amp; install the ramp">
+          </picture>
+          <img src="images/design-system/labels/body-label.png" width="60" height="32" alt="body">
+        </div>
+      </div>
+      <div class="screens">
+        <img src="images/design-system/layout-light.webp" width="2176" height="1224" alt="Simplified screen layout in light mode">
+        <img src="images/design-system/layout-dark.webp" width="2176" height="1224" alt="Simplified screen layout in dark mode">
+      </div>
+      <div class="tile components">
+        <img src="images/design-system/labels/driving.png" width="152" height="48" alt="Status label: Driving">
+        <img src="images/icons/token.svg" width="32" height="32" alt="Pickle Robot icon">
+        <img src="images/design-system/labels/unload-trailer.png" width="199" height="64" alt="Button: Unload trailer">
+        <img src="images/icons/toggle.svg" width="40" height="24" alt="Toggle switch, on">
+        <img src="images/design-system/labels/starting-up.png" width="198" height="48" alt="Status label: Starting up">
+        <img src="images/design-system/labels/number-one.png" width="34" height="48" alt="Step number: 1">
+      </div>
+      <div class="tile pair">
+        <img src="images/design-system/illustration-packages.webp" width="1040" height="1040" alt="Illustration of a wall of boxes, with loose packages on the floor marked with red crosses" loading="lazy">
+        <img src="images/design-system/illustration-estop.webp" width="1040" height="1040" alt="Illustration of the robot with an arrow pointing to its emergency stop button" loading="lazy">
+      </div>
+      <div class="tile">
+        <img src="images/design-system/illustration-robot.webp" width="1280" height="720" alt="Illustration of the green Pickle robot arm on its black base" style="width: 789px" loading="lazy">
+      </div>
+      <div class="screens">
+        <img src="images/design-system/screen-unloading-light.webp" width="1920" height="1080" alt="Unloading the trailer screen in light mode, with a &quot;You can walk away&quot; banner, pick statistics and robot controls" loading="lazy">
+        <img src="images/design-system/screen-unloading-dark.webp" width="1920" height="1080" alt="The same unloading screen in dark mode" loading="lazy">
+        <img src="images/design-system/screen-clear-packages.webp" width="1920" height="1080" alt="Operator needed screen, asking the operator to manually clear packages" loading="lazy">
+        <img src="images/design-system/screen-estop.webp" width="1920" height="1080" alt="E-stop button activated screen, with two numbered steps and a live camera view" loading="lazy">
+        <img src="images/design-system/screen-paused.webp" width="1920" height="1080" alt="Paused screen, telling the operator they can take a safety token" loading="lazy">
+      </div>
+    </div>
+
+    <h1>Creating the Pickle Robot design system</h1>
+    <p>How I took Pickle Robot's interface from engineer-operated to operator-ready</p>
+    <h2>The problem</h2>
+    <p>Pickle Robot makes autonomous robots that unload trailers and shipping containers. Truck unloading represents the hardest physical labor in the warehouse, a job where turnover is high and the work conditions are grueling. I was brought on as a contractor because the team felt stuck and needed design help. The existing interface was built to get the technology working, not to put it in the hands of operators. It was dense, jargon-heavy, with no clear sense of flow or system status.</p>
+    <p>At the time, Pickle's own deployment engineers were running the robots on behalf of customers. Getting operators trained and running robots independently was the only way Pickle could scale its business.</p>
+    <p>I came in knowing I'd need to build trust and establish a UX practice from the ground up at a fast-moving startup.</p>
+    <figure class="figure">
+      <div class="row">
+        <img src="images/design-system/before-configure.webp" width="720" height="405" alt="Old interface: Configure Workload form" style="--w: 360px" loading="lazy">
+        <img src="images/design-system/before-paused.webp" width="720" height="405" alt="Old interface: Robot is Paused, with Resume and Commanded Drive buttons" style="--w: 360px" loading="lazy">
+      </div>
+      <div class="row">
+        <img src="images/design-system/before-estop.webp" width="720" height="405" alt="Old interface: Presence Detected E-stop message with a paragraph of instructions" style="--w: 360px" loading="lazy">
+        <img src="images/design-system/before-drive-failed.webp" width="720" height="405" alt="Old interface: Drive Failed message" style="--w: 360px" loading="lazy">
+      </div>
+      <figcaption>The interface from before I joined Pickle</figcaption>
+    </figure>
+    <h2>Building trust &amp; credibility</h2>
+    <p>I started with a thorough audit of the existing interface - documenting user flows, inconsistencies, and missing feedback states. The core workflows were actually in decent shape; an experienced user could operate the robot once they understood the overall process. The real gap was in how the interface communicated system state. There was no sense of wayfinding, no feedback about what the robot was doing or why.</p>
+    <p>I built an initial design system to address this directly, applying accessibility standards and established HMI conventions throughout. I also partnered with the technical writer to publish a glossary of customer-facing terms and remove technical jargon from the product.</p>
+    <p>The result was a set of roughly 100 high-fidelity designs - a complete visual overhaul of the existing interface. The team's response was immediate. For the first time, they could see what the product was capable of becoming.</p>
+    <figure class="figure">
+      <img src="images/design-system/user-flow-audit.webp" width="1581" height="920" alt="Flow diagram connecting the original screens, annotated with notes" style="--w: 888px" loading="lazy">
+      <figcaption>Audit of the original user flows</figcaption>
+    </figure>
+    <h2>User testing at customer sites</h2>
+    <p>With operator training a few months out, I worked closely with the front-end engineer to see the redesign through to production. I also partnered with the technical writer to make sure the first operator manual was ready in time.</p>
+    <p>The training sessions were our first opportunity to collect real user feedback. I flew to the customer sites to observe, interview operators, and document issues firsthand. The findings went back to the executive team as a prioritized list of usability improvements.</p>
+    <p>We scored a 77 on the System Usability Scale - above the industry average of 68. It's worth noting the survey was administered right after training, so operators had limited time on the robot. The key finding I brought back to leadership: the interface was ready for handover, but operators still needed a Pickle engineer on-site.</p>
+    <figure class="figure">
+      <div class="row">
+        <img src="images/design-system/early-welcome.webp" width="1064" height="608" alt="Early design: Welcome to Pickle Robot screen" style="--w: 532px" loading="lazy">
+        <img src="images/design-system/early-picking.webp" width="1064" height="608" alt="Early design: picking in progress" style="--w: 532px" loading="lazy">
+      </div>
+      <div class="row">
+        <img src="images/design-system/early-paused.webp" width="1064" height="608" alt="Early design: paused because there are no more picks available" style="--w: 532px" loading="lazy">
+        <img src="images/design-system/early-estop.webp" width="1064" height="608" alt="Early design: operator station e-stop, with two illustrated steps" style="--w: 532px" loading="lazy">
+      </div>
+      <figcaption>Early designs I brought to customer sites for user testing</figcaption>
+    </figure>
+    <h2>Iteration</h2>
+    <p>The first round of research opened the door to a more structured process. Over the course of two major software releases, I would ship a round of design improvements, fly to two customer sites to test them with real operators, then bring the findings back and repeat. By the end, all high priority usability issues from the original research had been resolved.</p>
+    <figure class="figure">
+      <div class="row">
+        <img src="images/design-system/in-the-wild-touchscreen.webp" width="684" height="912" alt="The interface running on a touchscreen in a warehouse" style="--w: 297px" loading="lazy">
+        <img src="images/design-system/in-the-wild-warehouse.webp" width="684" height="912" alt="The touchscreen mounted above a conveyor in a warehouse, with an operator walking past" style="--w: 297px" loading="lazy">
+      </div>
+      <figcaption>Early designs in the wild</figcaption>
+    </figure>
+    <h2>Handover achieved</h2>
+    <p>About a year after I joined, Pickle handed over its first group of robots to a customer site - no Pickle engineer in the building. Dozens of operators across multiple sites had been trained and were running robots independently. An operations manager at our largest customer site put it simply: "Operations have been a success to say the least so far."</p>
+    <p>We went from an interface that couldn't be put in front of real operators to a product customers could own and run themselves - in twelve months.</p>
+    <p>A Pickle engineer who operated the robot for the first time during this period said it was "the single smoothest robot operating experience I've ever had - it's wild that I can tell it to go pick up a box and it just does it."</p>
+    <p>Handover was a company-wide effort, but it wasn't possible without getting the operator experience right.</p>
+    <section class="documentation">
+      <h2>Examples of design system documentation</h2>
+      <div class="screens">
+        <img src="images/design-system/docs-cover.webp" width="1920" height="1080" alt="Documentation cover: Product Design System, Pickle Robot Co" loading="lazy">
+        <img src="images/design-system/docs-principles.webp" width="1920" height="1080" alt="Design principles page: safety first, maximize walkaway time, minimize training time, universal design, semantic not decorative, everything you need in one place" loading="lazy">
+        <img src="images/design-system/docs-colors.webp" width="1920" height="1080" alt="Light mode colors page, with semantic, surface and text colors" loading="lazy">
+        <img src="images/design-system/docs-typography.webp" width="1920" height="1080" alt="Typography page, with heading levels 1 to 5" loading="lazy">
+        <img src="images/design-system/docs-elevations.webp" width="1920" height="1080" alt="Elevations page, comparing low and high elevation" loading="lazy">
+        <img src="images/design-system/docs-surfaces.webp" width="1920" height="1080" alt="Surfaces page, showing background and foreground in light and dark modes" loading="lazy">
+        <img src="images/design-system/docs-spacing.webp" width="1920" height="1080" alt="Spacing page, with an annotated example of the four spacing sizes" loading="lazy">
+        <img src="images/design-system/docs-icons.webp" width="1920" height="1080" alt="Icons page, with the icon library, frequently used icons and guidelines" loading="lazy">
+        <img src="images/design-system/docs-buttons.webp" width="1920" height="1080" alt="Buttons page, with action and danger buttons and how to use them" loading="lazy">
+        <img src="images/design-system/docs-writing.webp" width="1920" height="1080" alt="Writing standards page, with do and don't tables for tone and terminology" loading="lazy">
+        <img src="images/design-system/docs-stack-light.webp" width="1920" height="1080" alt="Stack light page, explaining what each light position and combination means" loading="lazy">
+      </div>
+    </section>
+    <section class="documentation">
+      <h2>More example screens</h2>
+      <div class="screens">
+        <img src="images/design-system/screen-log-in.webp" width="1920" height="1080" alt="Log in screen" loading="lazy">
+        <img src="images/design-system/screen-new-trailer.webp" width="1920" height="1080" alt="Set up a new trailer dialog with an on-screen keyboard, in dark mode" loading="lazy">
+        <img src="images/design-system/screen-starting-up.webp" width="1920" height="1080" alt="Starting up screen, with a progress bar and live camera view" loading="lazy">
+        <img src="images/design-system/screen-token-removed.webp" width="1920" height="1080" alt="Safety token removed screen in dark mode" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="next">
+    <a href="drive-controls" aria-label="Next case study: Drive controls for heavy machinery">Next case study</a>
+  </footer>
+</body>
+</html>

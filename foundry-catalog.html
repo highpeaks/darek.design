@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundry service catalog | Darek Bittner</title>
+  <meta name="description" content="Designing a catalog and data model to drive use of Ginkgo Bioworks' platform.">
+  <link rel="canonical" href="https://darek.design/foundry-catalog">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Foundry service catalog | Darek Bittner">
+  <meta property="og:description" content="Designing a catalog and data model to drive use of Ginkgo Bioworks' platform.">
+  <meta property="og:url" content="https://darek.design/foundry-catalog">
+  <meta property="og:image" content="https://darek.design/images/share/foundry-catalog.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icons/favicon.png">
+  <link rel="preload" href="fonts/cabin-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="./">Darek Bittner</a>
+      <button class="icon-button open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main" hidden>
+      <div class="menu-top">
+        <p>Menu</p>
+        <button class="icon-button close-menu" type="button" aria-label="Close menu"></button>
+      </div>
+      <ul>
+        <li><a href="./"><img src="images/icons/home.svg" width="24" height="24" alt="">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/darek-bittner/" target="_blank" rel="noopener"><img class="linkedin" src="images/icons/linkedin.png" width="20" height="20" alt="">LinkedIn<img src="images/icons/external-small.svg" width="16" height="16" alt="(opens in a new tab)"></a></li>
+      </ul>
+      <h2>Case studies</h2>
+      <ul>
+        <li><a href="design-system">Robot design system</a></li>
+        <li><a href="drive-controls">Drive controls for heavy machinery</a></li>
+        <li><a href="chemistry-search-engine">Chemistry search engine</a></li>
+        <li><a href="liquid-handling-robot">Liquid handling robot controller</a></li>
+        <li><a href="foundry-catalog" aria-current="page">Foundry service catalog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="case">
+    <h1>Foundry service catalog</h1>
+    <p class="intro">Designing a catalog &amp; data model to drive utilization of Ginkgo’s platform</p>
+    <figure class="figure joined">
+      <img src="images/foundry-catalog/workshop-whiteboard.webp" width="1616" height="1212" alt="Six workshop participants studying ideas on a whiteboard" style="--w: 600px" loading="lazy">
+    </figure>
+
+    <section>
+      <h2>Design challenge</h2>
+      <h3>A platform to offer and request scientific services</h3>
+      <ul>
+        <li>Ginkgo runs R&amp;D projects for customers</li>
+        <li>Project work gets distributed across teams of specialized and generalized scientists</li>
+        <li>Generalized teams often request work from specialized teams</li>
+        <li>We call these work units “services”</li>
+      </ul>
+      <figure class="figure snug joined">
+        <img src="images/foundry-catalog/how-teams-work.webp" width="894" height="195" alt="Paying customers work with project teams, who work with foundry teams" style="--w: 800px" loading="lazy">
+      </figure>
+      <h3>Scientists didn’t have a single place to go and learn about the resources available to them</h3>
+      <p>From past user research, I learned:</p>
+      <ul class="follows">
+        <li>It was impossible to know how many scientific services existed (across all the teams)</li>
+        <li>It was difficult to find out what any service actually does</li>
+        <li>Services had playful names that weren’t descriptive, making it difficult to tell them apart</li>
+        <li>Most service documentation was written by specialized scientists and required too much background knowledge to understand</li>
+      </ul>
+      <h3>How might we catalog scientific services with an eye towards increasing the utilization of Ginkgo’s platform?</h3>
+      <ul>
+        <li>We heard rumors that teams were opting to go “DIY” and not use other teams’ services</li>
+        <li>These rumors were concerning because it defeated the purpose of Ginkgo’s scale economics business model, and made some projects more expensive to run</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Actions taken</h2>
+      <ol>
+        <li>Generative workshop</li>
+        <li>Vision concepts</li>
+        <li>Concept testing &amp; synthesis</li>
+        <li>Card sort study</li>
+        <li>Dashboard design</li>
+      </ol>
+      <h3>I organized and facilitated a workshop</h3>
+      <ul>
+        <li>This project wasn’t an assignment, I had a big idea for Ginkgo so I set off to explore it</li>
+        <li>I started with a workshop as a lightweight, low risk way to get ideas flowing</li>
+      </ul>
+      <figure class="figure">
+        <div class="row">
+          <img src="images/foundry-catalog/workshop-sticky-notes.webp" width="1520" height="1140" alt="Workshop participants reading sticky notes on the wall" style="--w: 408px" loading="lazy">
+          <img src="images/foundry-catalog/workshop-discussion.webp" width="1520" height="1140" alt="Workshop participants in discussion around a table" style="--w: 408px" loading="lazy">
+        </div>
+      </figure>
+      <h4>Workshop activities</h4>
+      <p>I used the book <a target="_blank" rel="noopener" href="https://gamestorming.com/">Gamestorming</a> to quickly put together a workshop agenda. For the most part I ran each activity “by the book.” I chose the following activities based on my learning goals:</p>
+      <ul class="follows">
+        <li><a target="_blank" rel="noopener" href="https://gamestorming.com/card-sort/">Open card sort</a> - I printed cards with the names of as many services as I could find. I instructed the team to sort the cards into groups and label each group</li>
+        <li><a target="_blank" rel="noopener" href="https://gamestorming.com/empathy-mapping/">Empathy map</a> - I had the team make empathy maps for several key stakeholder groups</li>
+        <li><a target="_blank" rel="noopener" href="https://gamestorming.com/atomize/">Atomize</a> - I challenged the team to take a single service and break it down into its atomic components</li>
+      </ul>
+      <h4>Workshop participants</h4>
+      <ul>
+        <li>2 scientists</li>
+        <li>2 software developers</li>
+        <li>1 engineering manager</li>
+        <li>1 product manager</li>
+      </ul>
+      <figure class="figure">
+        <img src="images/foundry-catalog/workshop-leading.webp" width="1080" height="810" alt="Darek presenting in front of a wall of sticky notes" style="--w: 540px" loading="lazy">
+        <figcaption>Leading a workshop activity</figcaption>
+      </figure>
+      <h3>The workshop uncovered several unmet needs, I was keen to translate our ideas into a concept vision</h3>
+      <ul>
+        <li>The workshop team came up with an innovative way to categorize services</li>
+        <li>I wanted to get their idea onto paper and in front of users as quickly as possible</li>
+        <li>I mocked up a “menu” of services, incorporating a number of ideas from the workshop activities</li>
+        <li>At the time, the idea of shopping for services was a novel concept to many groups of stakeholders</li>
+      </ul>
+      <figure class="figure">
+        <img src="images/foundry-catalog/concept-menu.webp" width="710" height="540" alt="Concept: a service menu with single services and multi-step packages" style="--w: 888px" loading="lazy">
+        <img src="images/foundry-catalog/concept-options.webp" width="707" height="540" alt="Concept: comparing options for making DNA" style="--w: 888px" loading="lazy">
+        <img src="images/foundry-catalog/concept-tracking.webp" width="707" height="540" alt="Concept: a timeline tracking a service request" style="--w: 888px" loading="lazy">
+        <figcaption>Concept art I shared for user feedback</figcaption>
+      </figure>
+      <h3>I showed the concept menu to our target scientific users</h3>
+      <ul>
+        <li>I printed out the concept menu and made it into a booklet</li>
+        <li>I wrote an interview guide designed to uncover how teams work with each other</li>
+        <li>I gave each participant a marker and encouraged them to write on the menu as they answered questions</li>
+        <li>I took notes during each session, synthesized the data, and wrote a report</li>
+      </ul>
+      <h3>I learned the scientists didn’t have enough info to find the services they needed</h3>
+      <ul>
+        <li>They said it was difficult to locate information and choose the right service, it was often easier to just do the work themselves</li>
+        <li>They had a hard time keeping track of all the available services</li>
+        <li>New employees struggled most, it could take months before they felt comfortable collaborating with other teams</li>
+      </ul>
+      <h3>I advocated for the research findings and secured resources to keep working on the problem</h3>
+      <ul>
+        <li>I brought the research findings to the Product team and secured time on the quarterly roadmap</li>
+        <li>I worked with scientific leadership to establish KPIs we could hold ourselves accountable to</li>
+        <li>I advocated for adoption-based KPIs because the product wouldn’t deliver value unless people chose to use it</li>
+        <li>At this point I felt confident in the product market fit and wanted to push the concept forward</li>
+      </ul>
+      <h3>We needed an information architecture for the catalog</h3>
+      <ul>
+        <li>I knew the effectiveness of the catalog would hinge on how well it was organized</li>
+        <li>Information architecture would be key to the success of this new product</li>
+        <li>The workshop uncovered a handful of categories I could use as a starting point</li>
+      </ul>
+      <h3>I ran a closed card sort study</h3>
+      <ul>
+        <li>I included 37 cards sorted into 10 pre-determined categories (categories came from the workshop)</li>
+        <li>Each card contained the name of 1 service</li>
+        <li>I recruited 10 participants (scientists across a mix of teams)</li>
+        <li>Sorting was done digitally using <a target="_blank" rel="noopener" href="https://www.mural.co/">Mural</a> - I gave each participant their own white board with the cards and categories, they had 1 hour to sort</li>
+        <li>I exported each whiteboard as a CSV, cleaned the data, and joined into a single spreadsheet</li>
+        <li>I imported the spreadsheet into <a target="_blank" rel="noopener" href="https://www.tableau.com/">Tableau</a> and plotted a heat map</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/foundry-catalog/card-sort-board.webp" width="1000" height="576" alt="Online card sort board, with blue cards and ten category buckets" style="--w: 800px" loading="lazy">
+        <img src="images/foundry-catalog/card-sort-heat-map.webp" width="701" height="540" alt="Heat map of how many participants sorted each card into each category" style="--w: 800px" loading="lazy">
+        <img src="images/foundry-catalog/card-sort-hierarchy.webp" width="701" height="540" alt="The same heat map with four clusters circled and the note &quot;An information hierarchy emerges&quot;" style="--w: 800px" loading="lazy">
+        <figcaption>Results from the card sort study</figcaption>
+      </figure>
+      <h3>The card sort gave me the insights I needed to move forward</h3>
+      <ul>
+        <li>The card sort resulted in a number of categories I could confidently build a design upon</li>
+        <li>Other categories were still rough around the edges, however I felt the best way forward was to build a functional prototype and populate it with real data</li>
+      </ul>
+      <h4>Quotes from the study:</h4>
+      <ul>
+        <li>"I didn't know we have this" </li>
+        <li>"Sequencing makes more sense than sequence strains"</li>
+        <li>"Characterize a sample… that seems sufficiently vague"</li>
+        <li>"I honestly don't know where the protein stuff is gonna go"</li>
+        <li>"Design a protein... does that mean design DNA?"</li>
+      </ul>
+      <h3>I made a functional catalog prototype and asked science teams to fill out the content</h3>
+      <ul>
+        <li>I worked with the Data team to set up an easy way for scientists to start populating data</li>
+        <li>I wrote guidelines on best practices for filling out the catalog information. The best practices were inspired by insights gleaned from prior rounds of user feedback</li>
+        <li>I worked with Ginkgo’s science leaders to encourage their teams to populate the new catalog. Once the leadership team was bought in, it was easy to convince scientists to populate the dashboard</li>
+      </ul>
+      <figure class="figure tight">
+        <img src="images/foundry-catalog/catalog-dashboard.gif" width="2500" height="1618" alt="Foundry Offerings Catalog dashboard, with filters above a table of services" style="--w: 800px" loading="lazy">
+        <figcaption>Functional prototype dashboard</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Outcomes</h2>
+      <h3>The dashboard was a cheap solution with an outsized impact</h3>
+      <ul>
+        <li>The dashboard used existing Ginkgo tooling and required almost zero engineering resources</li>
+        <li>The dashboard gave users access to info that was never written down in a single place</li>
+        <li>Prior to having a catalog, they used to track down this information via Slack and team meetings</li>
+        <li>I was invited to share the dashboard with the entire company at a town hall meeting which generated lots of excitement from both scientists and c-suite leadership</li>
+      </ul>
+      <h3>We hit our target KPIs for catalog adoption</h3>
+      <ul>
+        <li>I had previously worked with Ginkgo’s leadership to establish target KPIs for catalog adoption</li>
+        <li>One KPI measured percent of information filled out - we knocked this one out of the park thanks to the collaborative working relationship I established with scientific leaders</li>
+        <li>Our other KPI measured page views - we also hit this target. However, spiky traffic indicated a need for more awareness building through Product Management support</li>
+      </ul>
+      <h3>I handed off the catalog to a dedicated product owner</h3>
+      <ul>
+        <li>This project started off as a self-driven “side quest”. Nobody asked me to do it, but user research highlighted an unmet need so I secured the resources to solve the problem</li>
+        <li>The catalog eventually grew into more than a “side quest” and required a dedicated owner to ensure continued maintenance and adoption</li>
+        <li>Luckily, a product manager from a science team was eager to take over the catalog and grow the product</li>
+        <li>She has since integrated the catalog with other data sources and made further user-facing improvements</li>
+        <li>Today the catalog is widely considered an indispensable source of information at Ginkgo</li>
+        <li>I firmly believe the product worked because its creation was grounded in human centered design practices</li>
+      </ul>
+    </section>
+  </main>
+
+
+  <footer class="next">
+    <a href="design-system" aria-label="Next case study: Robot design system">Next case study</a>
+  </footer>
+</body>
+</html>

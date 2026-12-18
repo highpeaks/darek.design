@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" height="32" viewBox="0 0 32 32" width="32">
+<g id="logo - secondary">
+<g clip-path="url(#clip0_0_295)" id="logo">
+<path d="M28.775 20.9V28.775H20.9V20.9H28.775ZM30 19.5H19.5V30H30V19.5Z" fill="black" id="Vector"/>
+<path d="M17.925 17.925H28.775V2H2V28.775H17.925V17.925Z" fill="black" id="Vector_2"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_295">
+<rect fill="white" height="28" transform="translate(2 2)" width="28"/>
+</clipPath>
+</defs>
+</svg>

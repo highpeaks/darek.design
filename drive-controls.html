@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive controls for heavy machinery | Darek Bittner</title>
+  <meta name="description" content="How user testing found safer, easier drive controls for a truck-unloading robot.">
+  <link rel="canonical" href="https://darek.design/drive-controls">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Drive controls for heavy machinery | Darek Bittner">
+  <meta property="og:description" content="How user testing found safer, easier drive controls for a truck-unloading robot.">
+  <meta property="og:url" content="https://darek.design/drive-controls">
+  <meta property="og:image" content="https://darek.design/images/share/drive-controls.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icons/favicon.png">
+  <link rel="preload" href="fonts/cabin-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="./">Darek Bittner</a>
+      <button class="icon-button open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main" hidden>
+      <div class="menu-top">
+        <p>Menu</p>
+        <button class="icon-button close-menu" type="button" aria-label="Close menu"></button>
+      </div>
+      <ul>
+        <li><a href="./"><img src="images/icons/home.svg" width="24" height="24" alt="">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/darek-bittner/" target="_blank" rel="noopener"><img class="linkedin" src="images/icons/linkedin.png" width="20" height="20" alt="">LinkedIn<img src="images/icons/external-small.svg" width="16" height="16" alt="(opens in a new tab)"></a></li>
+      </ul>
+      <h2>Case studies</h2>
+      <ul>
+        <li><a href="design-system">Robot design system</a></li>
+        <li><a href="drive-controls" aria-current="page">Drive controls for heavy machinery</a></li>
+        <li><a href="chemistry-search-engine">Chemistry search engine</a></li>
+        <li><a href="liquid-handling-robot">Liquid handling robot controller</a></li>
+        <li><a href="foundry-catalog">Foundry service catalog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="case">
+    <h1>Drive controls for heavy machinery</h1>
+
+    <section>
+      <h2>Design challenge</h2>
+      <p>While observing a round of Pickle Robot operator training in a Los Angeles port warehouse, I noticed several participants showing severe signs of anxiety while manually driving the robot.</p>
+      <p>During a typical shift, operators manually drive the robot around the warehouse two to three times. They use a PlayStation controller to drive the robot out of the trailer, down a ramp, and over to the adjacent dock door.</p>
+      <figure class="figure">
+        <video src="videos/driving-to-next-dock.mp4" poster="videos/driving-to-next-dock-poster.webp" width="1000" height="562" style="--w: 500px" aria-label="The robot being driven out of one loading dock and over to the next" autoplay muted loop playsinline></video>
+        <figcaption>Manually driving to the next dock door</figcaption>
+      </figure>
+      <p>The drive controls were difficult to learn, particularly for operators with no prior video game experience (about half of the group). Some operators displayed severe anxiety while driving, while others drove dangerously close to the edge of the ramp, risking equipment damage.</p>
+      <figure class="figure">
+        <div class="row small">
+          <img src="images/drive-controls/ramp-edge-operator.webp" width="684" height="912" alt="An operator in a safety vest walking beside the robot at the edge of a loading ramp" style="--w: 264px" loading="lazy">
+          <img src="images/drive-controls/ramp-edge-wheel.webp" width="684" height="911" alt="The robot's wheel right at the edge of the ramp" style="--w: 264px" loading="lazy">
+          <img src="images/drive-controls/ramp-edge-robot.webp" width="684" height="912" alt="The robot driving along the edge of the ramp near a yellow guard rail" style="--w: 264px" loading="lazy">
+        </div>
+        <figcaption>Operator driving dangerously close to the edge of the ramp</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Project outcomes</h2>
+      <p>I conducted an in-depth user test to determine the optimal PlayStation controller scheme for manual driving. Following the test, I secured engineering resources to implement the necessary improvements.</p>
+      <h3 class="check">Improved learnability</h3>
+      <p>Participants reported increased confidence in learning to drive the robot. Most stated they would feel comfortable driving independently after three to four supervised attempts.</p>
+      <h3 class="check">Damage prevention</h3>
+      <p>Over the following year, no operators drove off the ramp, and only one field incident occurred - where an operator drove into a wall due to inattention. The new control scheme likely prevented additional equipment damage and costly downtime.</p>
+      <h3 class="check">Better ergonomics</h3>
+      <p>Participants found the updated hand positioning more comfortable during extended driving sessions.</p>
+    </section>
+
+    <section>
+      <h2>Test setup</h2>
+      <h3>Securing resources</h3>
+      <p>I proposed a user test and secured engineering resources to address the issue. Success in a startup environment requires an entrepreneurial mindset; I initiated and led the entire process independently.</p>
+      <p>A junior engineer interested in user research asked to join the effort. I mentored her on best practices throughout the process as she assisted with data collection and analysis.</p>
+      <h3>Reviewing all the possible options</h3>
+      <p>I reviewed human factors literature, video games, and heavy machinery interfaces to identify potential control layouts, selecting four popular schemes for user testing.</p>
+      <figure class="figure">
+        <div class="marquee strip">
+          <div class="marquee-track">
+            <ul>
+              <li><img src="images/drive-controls/inspiration-mario-kart.webp" width="640" height="481" alt="Mario Kart 64 gameplay"></li>
+              <li><img src="images/drive-controls/inspiration-crane-remote.webp" width="720" height="480" alt="A worker using an industrial remote control"></li>
+              <li><img src="images/drive-controls/inspiration-rc-car.webp" width="768" height="480" alt="A toy car with its two-stick remote control"></li>
+              <li><img src="images/drive-controls/inspiration-joystick.webp" width="862" height="480" alt="A wheelchair-style joystick with a small screen"></li>
+              <li><img src="images/drive-controls/inspiration-halo.webp" width="739" height="415" alt="Driving a Warthog in the video game Halo"></li>
+              <li><img src="images/drive-controls/inspiration-trigger-remote.webp" width="430" height="481" alt="A pistol-grip remote control with a steering wheel"></li>
+              <li><img src="images/drive-controls/inspiration-bomb-robot.webp" width="720" height="480" alt="A person in a protective suit beside a bomb disposal robot"></li>
+            </ul>
+          </div>
+        </div>
+        <figcaption>Inspiration</figcaption>
+      </figure>
+      <h3>Study design</h3>
+      <h4>Participants</h4>
+      <p>9 Pickle Robot employees participated in the study (N=9).</p>
+      <figure class="figure snug joined">
+        <img src="images/drive-controls/participant-demographics.webp" width="1200" height="679" alt="Table of nine participants, rating each one's experience with Pickle driving, video games, heavy equipment and cars. Five had never driven the Pickle robot." style="--w: 600px" loading="lazy">
+      </figure>
+      <h4>Obstacle course</h4>
+      <p>I marked out a scale-model obstacle course on the floor using tape. Using a within-subjects design, participants navigated the course four times, testing a different control layout on each run.</p>
+      <figure class="figure">
+        <video src="videos/obstacle-course.mp4" poster="videos/obstacle-course-poster.webp" width="1280" height="720" style="--w: 800px" aria-label="A participant driving the robot through the taped obstacle course" autoplay muted loop playsinline></video>
+        <figcaption>Navigating the obstacle course</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="images/drive-controls/scale-model-docks.webp" width="840" height="630" alt="Pink tape on a warehouse floor outlining two loading docks" style="--w: 420px" loading="lazy">
+        <figcaption>Scale model of 2 loading docks</figcaption>
+      </figure>
+      <h4>Independent variables (what I changed)</h4>
+      <p>Each participant evaluated four distinct driving schemes. The order of the schemes was randomized to mitigate potential order effects.</p>
+      <figure class="figure snug joined">
+        <img src="images/drive-controls/four-control-schemes.webp" width="840" height="664" alt="Four controller layouts. A and B: left stick drives, right stick steers; in B steering only works while moving. C: left stick does both. D: left stick steers, buttons drive forward and reverse." style="--w: 420px" loading="lazy">
+      </figure>
+      <h4>Dependent variables (what I measured)</h4>
+      <ol>
+        <li>Time on task</li>
+        <li>Subjective ease of use rating</li>
+        <li>Task success/failure/assistance needed</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Running the test</h2>
+      <h3>Immediate observation of order effects</h3>
+      <p>By the end of the first day, participants clearly improved their speed with each subsequent run. Randomizing the testing order helped counterbalance this learning effect.</p>
+      <figure class="figure">
+        <div class="row">
+          <img src="images/drive-controls/average-time-table.webp" width="868" height="480" alt="Average time by drive: 1st 3:29, 2nd 3:10, 3rd 3:02, 4th 2:51" style="--w: 434px" loading="lazy">
+          <img src="images/drive-controls/average-time-chart.webp" width="800" height="480" alt="Bar chart of average time in seconds falling with each drive: 209, 189.67, 181.67 and 170.50" style="--w: 400px" loading="lazy">
+        </div>
+        <figcaption>The order effect complicated data analysis</figcaption>
+      </figure>
+      <h3>Elimination of two schemes based on qualitative feedback</h3>
+      <p>Participants reported confusion from inverted steering while reversing, leading to directional errors during navigation. Additionally, one hand position was highlighted as uncomfortable.</p>
+      <figure class="figure">
+        <img src="images/drive-controls/eliminated-schemes.webp" width="840" height="693" alt="The four controller layouts with B and C crossed out" style="--w: 420px" loading="lazy">
+        <figcaption>For day 2, we down-selected to 2 options</figcaption>
+      </figure>
+      <h3>Second phase of testing with additional participants</h3>
+      <p>Participants tested each of the remaining two schemes twice across four total runs, allowing them to navigate the course in both directions for each layout while maintaining randomized starting order.</p>
+    </section>
+
+    <section>
+      <h2>Data analysis</h2>
+      <p>Quantitative analysis showed no statistically significant differences in task completion time or subjective ease-of-use ratings. While Option D scored slightly higher, the sample size was insufficient for definitive conclusions.</p>
+      <figure class="figure">
+        <img src="images/drive-controls/scheme-time-chart.webp" width="1000" height="680" alt="Bar chart of average time: Scheme A 192.50 seconds, Scheme D 190.92 seconds, with overlapping error bars" style="--w: 500px" loading="lazy">
+        <img src="images/drive-controls/scheme-rating-chart.webp" width="1000" height="737" alt="Bar chart of average ease-of-use rating out of 5: Scheme A 3.89, Scheme D 4.11, with overlapping error bars" style="--w: 500px" loading="lazy">
+        <img src="images/drive-controls/scheme-summary-table.webp" width="1000" height="261" alt="Summary table. Scheme A: rating 3.89, time 3:13, average order 2.92. Scheme D: rating 4.11, time 3:11, average order 2.17." style="--w: 500px" loading="lazy">
+        <figcaption>No significant difference</figcaption>
+      </figure>
+      <p>However, qualitative feedback provided a clearer direction:</p>
+      <figure class="figure">
+        <img src="images/drive-controls/which-would-you-choose.webp" width="800" height="734" alt="Answers to &quot;Which one would you choose?&quot; Six of nine participants chose D, two chose A and one chose C." style="--w: 400px" loading="lazy">
+        <figcaption>
+          <p>“I liked that a lot, that was the best”</p>
+          <p>“I like it better than the way we drive now”</p>
+        </figcaption>
+      </figure>
+      <h3>Selecting Option D</h3>
+      <p>Option D was inspired by the control layout of Mario Kart, a game designed for easy adoption by novice players while remaining precise for experienced users.</p>
+      <figure class="figure">
+        <img src="images/drive-controls/mario-kart-controls.webp" width="840" height="630" alt="Mario Kart controls screen showing steer, accelerate, brake, drift and item buttons on a GameCube controller" style="--w: 420px" loading="lazy">
+        <figcaption>The new control scheme (minus the drift button)</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3>Bonus finding</h3>
+      <p>Observations showed participants struggling to see past the robot's large electrical cabinet, often leaning over the vehicle to view the far corner.</p>
+      <p>Following testing, we prototyped various controller cord lengths to identify the optimal driving stance. A six-foot cable provided the ideal balance of mobility and visibility. Wireless controllers were ruled out due to cost and safety regulatory constraints.</p>
+      <figure class="figure">
+        <img src="images/drive-controls/longer-cable.webp" width="1080" height="742" alt="Two views of the robot: from 3 feet back with the current cable, and from 6 feet back, the desired distance" style="--w: 540px" loading="lazy">
+        <figcaption>Prototyping a longer cable</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Key takeaways</h2>
+      <h3 class="check">Keep an entrepreneurial mindset</h3>
+      <p>Product designers in startup environments must maintain an entrepreneurial approach to initiate and drive improvements.</p>
+      <h3 class="check">Always observe users</h3>
+      <p>Direct field observation of operators is crucial for identifying critical usability issues that off-site design may overlook.</p>
+      <h3 class="check">Balance field research with lab studies</h3>
+      <p>Testing within a controlled environment effectively isolates variables, enabling focus on specific design challenges.</p>
+      <h3 class="check">Collect qualitative and quantitative data</h3>
+      <p>Quantitative metrics serve as a valuable complement to qualitative observations. In startup settings where sample sizes are typically limited, combining both methods yields the most actionable insights.</p>
+    </section>
+  </main>
+
+
+  <footer class="next">
+    <a href="chemistry-search-engine" aria-label="Next case study: Chemistry search engine">Next case study</a>
+  </footer>
+</body>
+</html>
