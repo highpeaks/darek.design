@@ -20,7 +20,7 @@ Run `python3 preview.py` and open http://localhost:4173. It needs Python 3, whic
 - Never push or publish until Darek has seen the preview and clearly said to publish.
 - Never add secrets, API keys, private email addresses or confidential work files.
 - Commit with the GitHub noreply email address, not a personal one.
-- The header and menu are copied into every page. Change a menu item in all six pages.
+- The header is copied into every page and holds two menus: `.desktop-menu` (1080px and up) and `#menu` (phones and tablets). Change a menu item in both, in all six pages.
 - Link to pages without `.html` (`href="drive-controls"`), and use relative paths.
 - The Aeonik font is licensed and must not be added. Its few samples in `design-system.html` are pictures.
 - Check changes at phone, tablet and desktop widths, in Firefox as well as Chrome and Safari.

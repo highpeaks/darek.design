@@ -17,6 +17,21 @@
     });
   }
 
+  // Desktop menu: "Case studies" panel
+  const caseButton = document.querySelector('.case-studies-button');
+  const casePanel = document.querySelector('#case-studies');
+  if (caseButton) {
+    const setPanel = (open) => { casePanel.hidden = !open; caseButton.setAttribute('aria-expanded', String(open)); };
+    const inside = (el) => caseButton.contains(el) || casePanel.contains(el);
+    caseButton.addEventListener('click', () => setPanel(casePanel.hidden));
+    document.addEventListener('click', (e) => { if (!inside(e.target)) setPanel(false); });
+    document.addEventListener('focusin', (e) => { if (!inside(e.target)) setPanel(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !casePanel.hidden) { setPanel(false); caseButton.focus(); }
+    });
+    addEventListener('pageshow', () => setPanel(false)); // closed again after the Back button
+  }
+
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PIXELS_PER_SECOND = 75;
 
