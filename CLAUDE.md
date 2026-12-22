@@ -22,6 +22,7 @@ Run `python3 preview.py` and open http://localhost:4173. It needs Python 3, whic
 - Commit with the GitHub noreply email address, not a personal one.
 - The header is copied into every page and holds two menus: `.desktop-menu` (1080px and up) and `#menu` (phones and tablets). Change a menu item in both, in all six pages.
 - Link to pages without `.html` (`href="drive-controls"`), and use relative paths.
+- Typefaces: IBM Plex Sans for headings and interface text, IBM Plex Serif for case study body text. No other typefaces. Keep visual changes subtle.
 - The Aeonik font is licensed and must not be added. Its few samples in `design-system.html` are pictures.
 - Check changes at phone, tablet and desktop widths, in Firefox as well as Chrome and Safari.
 
