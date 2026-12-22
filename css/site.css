@@ -115,7 +115,7 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 .checks li + li { margin-top: 12px; }
 
 .connect { display: flex; align-items: center; justify-content: center; min-height: 540px; padding: 72px var(--gutter); }
-.connect a { display: flex; align-items: center; gap: 24px; padding: 24px; font-size: 1.5rem; line-height: 28px; font-weight: 600; transition: transform .3s; }
+.connect a { display: flex; align-items: center; gap: 24px; padding: 24px; font-size: 1.5rem; line-height: 28px; font-weight: 600; transition: transform .3s, text-decoration-color .3s; }
 .connect span { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; transition: background-color .3s, color .3s; }
 .connect span::after { content: ""; width: 24px; height: 24px; flex: none; background: currentColor; -webkit-mask: url("../images/icons/external.svg") center / contain no-repeat; mask: url("../images/icons/external.svg") center / contain no-repeat; }
 
@@ -189,6 +189,7 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
   .project:hover { transform: translate(-1px, -2px); box-shadow: 8px 12px 0 var(--shadow); }
   .project:hover .project-text { box-shadow: inset 0 4px 0 var(--pink); }
   .connect a:hover span, .next a:hover { background-color: var(--pink); color: #fff; }
+  .connect a:hover { text-decoration-color: #fff; }
 }
 .project:active, .connect a:active { transform: scale(.95); }
 
