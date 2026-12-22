@@ -3,7 +3,7 @@
   // One gesture, one step. The opening is pinned, so moving the scroll position inside it is invisible: only the words and pictures change.
   const scene = document.querySelector('.scene'), pin = document.querySelector('.pin');
   const stage = document.querySelector('.stage'), parts = [...document.querySelectorAll('[data-s]')], last = 4;
-  let on = 0, steppedAt = 0;
+  let on = 0, steppedAt = -1e4;
   // Where Darek stands, as fractions of the whole painting: left, top, width, height
   const spot = [.116492, .276730, .106594, .110063];
   const world = document.querySelector('.world');
@@ -27,7 +27,18 @@
   };
   const settle = () => scrollTo({ top: Math.round(on * room() / last), behavior: 'instant' });
   const canStep = (dir) => on + dir >= 0 && on + dir <= last;
-  const step = (dir) => { if (!canStep(dir)) return; steppedAt = performance.now(); set(on + dir); settle(); };
+  // The animations keep up with the visitor: each one is timed to finish within the gap between their last two scrolls.
+  let pace = 1;
+  const keepUp = (gap, next) => {
+    const length = next === last || on === last ? 1000 : 600; // the zoom is the long one
+    pace = Math.max(.2, Math.min(1, gap * .9 / length));
+    stage.style.setProperty('--k', pace);
+    if (pace < 1) for (const a of stage.getAnimations({ subtree: true })) { // hurry along whatever is still playing
+      const left = a.effect.getComputedTiming().endTime - a.currentTime;
+      a.updatePlaybackRate(Math.max(1, left / (600 * pace)));
+    }
+  };
+  const step = (dir, now = performance.now()) => { if (!canStep(dir)) return; keepUp(now - steppedAt, on + dir); steppedAt = now; set(on + dir); settle(); };
 
   // While a wheel or finger gesture is running, momentum can't change the picture. Scrollbar and other jumps follow the position.
   let coasting = false, touching = false, timer;
@@ -38,9 +49,21 @@
   const follow = () => {
     if (!pinned()) return;
     if (coasting) { coast(); if (scrollY < room() - 1) settle(); return; }
-    set(Math.max(0, Math.min(last, Math.round(scrollY / room() * last))));
+    const i = Math.max(0, Math.min(last, Math.round(scrollY / room() * last)));
+    if (i !== on) { pace = 1; stage.style.setProperty('--k', 1); } // scrollbar and other jumps play at normal speed
+    set(i);
   };
   addEventListener('scroll', follow, { passive: true }); addEventListener('resize', () => { aim(); follow(); }); aim(); follow();
+
+  // A new push while the last one is still coasting: the scroll speed had dropped off, then clearly jumped again.
+  let peak = 0, low = 0;
+  const pushed = (now, size, dir) => {
+    const again = now - wheelAt > 200 || dir !== wheelDir || (now - steppedAt > 180 && low < peak * .6 && size > low * 2 + 12);
+    if (again || size > peak) peak = low = size; else low = Math.min(low, size);
+    return again;
+  };
+  // Something kept going (a spinning mouse wheel, a held key): the second step comes after .6s, then every .3s.
+  const spinning = (since) => since > (pace < 1 ? 300 : 600);
 
   // Wheel and trackpad. A new gesture starts after a pause, a change of direction, or a clear push during momentum.
   let wheelAt = 0, wheelDir = 0, wheelSize = 0, held = false;
@@ -48,12 +71,13 @@
     if (e.ctrlKey || !e.deltaY || !pinned() || e.target.closest('.menu, .case-studies')) return;
     const now = e.timeStamp /* when it happened, so a slow page can't split one gesture in two */, dir = Math.sign(e.deltaY), size = Math.abs(e.deltaY) * (e.deltaMode ? 16 : 1);
     const since = now - steppedAt, notch = size >= 48 && size === wheelSize;
-    const fresh = since > 400 && (now - wheelAt > 200 || dir !== wheelDir || (since > 800 && (notch || size > wheelSize * 1.5 + 6)));
+    const push = pushed(now, size, dir);
+    const fresh = (push && since > (dir === wheelDir ? 150 : 400)) || (notch && spinning(since)) || (since > 800 && size > wheelSize * 1.5 + 6);
     wheelAt = now; wheelDir = dir; wheelSize = size;
     if (!inside()) {
       if (scrollY + e.deltaY >= room()) { held = false; coast(); return; }
       held = true; steppedAt = now; set(last); settle(); // coming back up: stop at the last picture
-    } else if (fresh) { held = canStep(dir); step(dir); }
+    } else if (fresh) { held = canStep(dir); step(dir, now); }
     coast();
     if (held && e.cancelable) e.preventDefault();
   }, { passive: false });
@@ -77,6 +101,6 @@
     const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
     if (!dir || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !inside() || !canStep(dir) || e.target.closest('nav, button, input, a')) return;
     e.preventDefault();
-    if (performance.now() - steppedAt > (e.repeat ? 800 : 0)) step(dir);
+    if (!e.repeat || spinning(performance.now() - steppedAt)) step(dir);
   });
 })();

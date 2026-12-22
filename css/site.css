@@ -85,8 +85,11 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 .opening { width: 100%; max-width: 1280px; margin: 0 auto; flex: 1; min-height: 0; padding: 24px var(--gutter); display: flex; flex-direction: column; justify-content: center; }
 /* Four steps. .stage carries s0 to s4; anything with data-s is on, later or past. */
 .stage {
-  /* Timing: old text leaves 0 to .15s, headline glides .1 to .5s, new text arrives .45 to .6s, photos rise 0 to .6s */
-  --ease: cubic-bezier(.22, .8, .3, 1); --out: .15s ease; --move: .4s var(--ease) .1s; --in: .15s ease .45s; --rise: .6s var(--ease);
+  /* Timing: old text leaves 0 to .15s, headline glides .1 to .5s, new text arrives .45 to .6s, photos rise 0 to .6s.
+     --k is the pace: 1 is normal, smaller is faster. js/opening.js sets it from how quickly someone scrolls. */
+  --k: 1;
+  --ease: cubic-bezier(.22, .8, .3, 1); --out: calc(.15s * var(--k)) ease; --move: calc(.4s * var(--k)) var(--ease) calc(.1s * var(--k));
+  --in: calc(.15s * var(--k)) ease calc(.45s * var(--k)); --rise: calc(.6s * var(--k)) var(--ease);
   --face: 80px; --g: 24px; --cap: 80px; --w: calc(100vw - 48px); --pic: min(calc(var(--w) * .75), calc(100vh - 392px)); --pic: min(calc(var(--w) * .75), calc(100svh - 392px)); display: grid; row-gap: 32px; }
 .words { position: relative; padding-bottom: calc(var(--g) + var(--cap)); }
 
@@ -116,12 +119,12 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 .show { position: relative; width: var(--w); height: var(--pic); }
 .pic { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 round 8px); transition: clip-path var(--rise); }
 .pic.later { clip-path: inset(100% 0 0 0 round 8px); }
-.pic.past { opacity: 0; transition: clip-path var(--rise), opacity 0s .6s; }
+.pic.past { opacity: 0; transition: clip-path var(--rise), opacity 0s calc(.6s * var(--k)); }
 /* Fourth scroll: the camera moves into the painting and finds Darek. The close-up is a sharp piece laid exactly over its own spot. */
-.world { position: absolute; left: 0; top: 0; aspect-ratio: 1600 / 1162; transform-origin: 0 0; --zoom: 1s; transition: transform var(--zoom) cubic-bezier(.65, 0, .15, 1); }
+.world { position: absolute; left: 0; top: 0; aspect-ratio: 1600 / 1162; transform-origin: 0 0; --zoom: calc(1s * var(--k)); transition: transform var(--zoom) cubic-bezier(.65, 0, .15, 1); }
 .pic .world img { width: 100%; height: 100%; }
 .pic .world .me { position: absolute; }
-.s4 .last-line.on { transition-delay: .85s; } /* lands on the same millisecond as the camera */
+.s4 .last-line.on { transition-delay: calc(.85s * var(--k)); } /* lands on the same millisecond as the camera */
 .flat { display: none; }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
 
