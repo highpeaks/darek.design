@@ -100,7 +100,7 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 .heads { display: grid; }
 .claim, .end { grid-area: 1 / 1; font-size: 2rem; line-height: 40px; font-weight: 600; letter-spacing: -.01em; }
 .claim { text-wrap: balance; transition: opacity var(--in); }
-:is(.s3, .s4) .claim { opacity: 0; transition: opacity var(--out); }
+@media (min-width: 1080px) { :is(.s3, .s4) .claim { opacity: 0; transition: opacity var(--out); } }
 
 /* Text: leaves quickly, arrives softly */
 .hi, .cap { position: absolute; left: 0; }
@@ -111,7 +111,7 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 .hi h1 { font-size: 1.25rem; line-height: 28px; font-weight: 400; white-space: nowrap; }
 .cap { top: calc(100% + var(--g)); width: 100%; }
 .cap h3 { font-size: 1.25rem; line-height: 28px; font-weight: 600; }
-.cap p { margin-top: 4px; line-height: 24px; color: #63636e; text-wrap: balance; }
+.cap p { margin-top: 4px; line-height: 24px; color: #63636e; }
 .end { align-self: end; white-space: nowrap; }
 .last-line p { margin: 0; font: 600 1.25rem/28px var(--sans); color: inherit; }
 
@@ -133,6 +133,20 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
   .claim, .end { font-size: 2.5rem; line-height: 48px; }
   .cap h3, .last-line p { font-size: 1.5rem; line-height: 32px; }
 }
+/* Phones and tablets, one column: headline, photo, then the caption below the photo.
+   The headline stays put, and "I'm ready for a new adventure" becomes a caption, the same size as "Where will I wind up next?" */
+@media (max-width: 1079px) {
+  .stage { --under: calc(100% + 24px + var(--pic) + 16px); --line: 28px; --title: min(1.25rem, calc((100vw - 48px) / 14.5)); row-gap: 24px; padding-bottom: calc(16px + var(--cap)); }
+  .words { padding-bottom: 0; }
+  .s0 .lead { transform: translateY(calc((var(--face) + 64px + var(--pic) + var(--cap)) / 2)); }
+  .cap { top: var(--under); }
+  .end { position: absolute; left: 0; top: var(--under); letter-spacing: 0; }
+  .end br { display: none; }
+  .last-line { top: calc(var(--under) + var(--line) + 4px); }
+  .last-line p { white-space: nowrap; }
+  .end, .last-line p { font-size: var(--title); line-height: var(--line); }
+}
+@media (min-width: 800px) and (max-width: 1079px) { .stage { --cap: 68px; --line: 32px; --title: 1.5rem; } }
 /* Desktop, as drawn in Figma: words left (560), photo right (428 x 321), both on one center line */
 @media (min-width: 1080px) {
   .stage { --g: 32px; --w: 428px; --pic: 321px; grid-template-columns: minmax(0, 560px) 428px; justify-content: space-between; align-items: center; column-gap: 32px; }
@@ -143,13 +157,18 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 }
 
 /* Very short or heavily zoomed screens, or no JavaScript: nothing is pinned, everything simply follows in order */
-@media (max-height: 559px), (scripting: none) {
+@media (max-height: 539px), (min-width: 800px) and (max-height: 559px), (scripting: none) {
   .scene, .pin { position: static; height: auto; }
-  .stage { --pic: calc(var(--w) * .75); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .stage { --pic: calc(var(--w) * .75); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 0; }
   .words, .lead, .heads, .show { display: contents; }
   .stage [data-s], .stage .claim { position: static; opacity: 1; transform: none; clip-path: none; order: var(--o); }
+  .stage .claim { margin-bottom: 8px; }
+  .stage .end { align-self: flex-start; font: 600 1.25rem/28px var(--sans); white-space: normal; }
+  .stage :is(.cap, .end) { width: auto; margin-bottom: 32px; }
+  .stage .world { width: 100% !important; height: 100%; aspect-ratio: auto; transform: none !important; }
+  .stage .me { display: none; }                  /* the close-up follows as its own picture */
   .flat { display: block; width: var(--w); height: auto; order: var(--o); border-radius: 8px; }
-  .stage .pic { position: relative; width: var(--w); height: var(--pic); border-radius: 8px; margin-bottom: 24px; }
+  .stage .pic { position: relative; width: var(--w); height: var(--pic); border-radius: 8px; }
 }
 
 .connect img { cursor: url("../images/icons/sunglasses-cursor.png") 45 45, auto; }

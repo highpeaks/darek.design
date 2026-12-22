@@ -8,12 +8,12 @@
   const spot = [.116492, .276730, .106594, .110063];
   const world = document.querySelector('.world');
   Object.assign(world.querySelector('.me').style, { left: spot[0] * 100 + '%', top: spot[1] * 100 + '%', width: spot[2] * 100 + '%', height: spot[3] * 100 + '%' });
-  // Step 3 shows the whole painting, step 4 fills the frame with the close-up.
+  // Step 3 shows the whole painting, step 4 fills the frame with the close-up. On short phones the frame is shallower, so the crop favors the top and keeps Darek's head in.
   const aim = () => {
     const w = world.parentElement.clientWidth, h = world.parentElement.clientHeight, W = Math.max(w, h * 1600 / 1162), H = W * 1162 / 1600;
     world.style.width = W + 'px';
     const z = on === 4 ? Math.max(w / (spot[2] * W), h / (spot[3] * H)) : 1;
-    const x = on === 4 ? w / 2 - (spot[0] + spot[2] / 2) * W * z : (w - W) / 2, y = on === 4 ? h / 2 - (spot[1] + spot[3] / 2) * H * z : (h - H) * .8;
+    const x = on === 4 ? w / 2 - (spot[0] + spot[2] / 2) * W * z : (w - W) / 2, y = on === 4 ? (h - spot[3] * H * z) * .15 - spot[1] * H * z : (h - H) * .8;
     world.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
   };
   const room = () => scene.offsetHeight - pin.offsetHeight;
