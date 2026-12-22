@@ -9,6 +9,7 @@ Published with GitHub Pages at https://darek.design. Everything in this folder b
 - `design-system.html`, `drive-controls.html`, `chemistry-search-engine.html`, `liquid-handling-robot.html`, `foundry-catalog.html`: case studies
 - `css/site.css`: all styles. Colors are variables at the top. Phone is under 800px, tablet 800-1079px, desktop 1080px and up.
 - `js/site.js`: menu, scrolling strips, reduced motion, Google Analytics (runs only on darek.design)
+- `js/opening.js`: the home page opening, where each scroll changes the words and picture. Its styles are under "The opening" in `css/site.css`.
 - `images/<page>/`, `videos/`, `fonts/`: files used by the pages. `images/share/`: 1200x630 link previews.
 
 ## Preview

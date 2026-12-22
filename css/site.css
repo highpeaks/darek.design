@@ -39,12 +39,13 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 
 /* ---------- Header and menu ---------- */
 .site-header { position: relative; z-index: 10; background: #000; color: #fff; }
-.bar { display: flex; justify-content: space-between; align-items: center; height: var(--bar); padding: 0 var(--gutter); }
+.site-header { --side: max(var(--gutter), calc(50% - 640px + var(--gutter))); } /* lines up with the page content on wide screens */
+.bar { display: flex; justify-content: space-between; align-items: center; height: var(--bar); padding: 0 var(--side); }
 .brand { font-size: 1.5rem; line-height: 28px; font-weight: 700; text-decoration: none; }
 .icon-button { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 4px; background: center / 36px no-repeat; cursor: pointer; transition: background-color .3s; }
 .open-menu { background-image: url("../images/icons/menu.svg"); }
 .close-menu { background-image: url("../images/icons/close.svg"); background-size: 19.5px; }
-.menu { position: absolute; inset: 0 0 auto; padding: calc(var(--bar) / 2 - 18px) var(--gutter) 48px; background: #000; }
+.menu { position: absolute; inset: 0 0 auto; padding: calc(var(--bar) / 2 - 18px) var(--side) 48px; background: #000; }
 .menu[hidden] { display: none; }
 .menu-top { display: flex; justify-content: space-between; align-items: center; height: 48px; padding-bottom: 12px; border-bottom: 1px solid #999; }
 .menu-top p { font-size: 1.5rem; line-height: 28px; font-weight: 600; }
@@ -62,7 +63,7 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
   .desktop-menu > a, .case-studies-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 4px; background: none; color: inherit; font: 600 1.125rem/1.5 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .3s; }
   .case-studies-button::after { content: ""; width: 8px; height: 8px; margin: -4px 2px 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s, margin .3s; }
   .case-studies-button[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(225deg); }
-  .case-studies { position: absolute; top: calc(50% + var(--bar) / 2); right: 0; width: 400px; padding: 12px 0; background: #000; border-radius: 0 0 8px 8px; box-shadow: 4px 0 0 var(--shadow), 4px 6px 0 var(--shadow); list-style: none; }
+  .case-studies { position: absolute; top: calc(50% + var(--bar) / 2); right: 0; width: 400px; padding: 12px 0; background: #000; border-radius: 0 0 8px 8px; list-style: none; }
   .case-studies[hidden] { display: none; }
   .case-studies a { display: block; padding: 12px 32px; outline-offset: -3px; text-decoration: none; transition: background-color .3s; }
   .case-studies strong { display: block; font-size: 1.125rem; font-weight: 600; }
@@ -77,14 +78,78 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 .teal { background: var(--teal); }
 .lift { border-radius: 8px; box-shadow: 4px 6px 0 var(--shadow); }
 
-.hello { display: flex; align-items: center; gap: 48px; }
-.hello img { width: 160px; height: 160px; border-radius: 50%; box-shadow: 4px 6px 0 var(--shadow); object-fit: cover; }
-.hello img, .connect img { cursor: url("../images/icons/sunglasses-cursor.png") 45 45, auto; }
-.wrap > .tagline { margin: 96px 0; }
-.highlight { display: flex; align-items: center; gap: 48px; }
-.highlight + .highlight { margin-top: 96px; }
-.highlight img { width: 54.4%; aspect-ratio: 4 / 3; object-fit: cover; flex: none; }
-.highlight p { margin-top: 12px; }
+/* The opening (js/opening.js) */
+/* The header and the opening are pinned as one screen, and leave as one */
+.scene { height: calc(100vh + 240vh); height: calc(100svh + 240vh); }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; }
+.opening { width: 100%; max-width: 1280px; margin: 0 auto; flex: 1; min-height: 0; padding: 24px var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+/* Four steps. .stage carries s0 to s4; anything with data-s is on, later or past. */
+.stage {
+  /* Timing: old text leaves 0 to .15s, headline glides .1 to .5s, new text arrives .45 to .6s, photos rise 0 to .6s */
+  --ease: cubic-bezier(.22, .8, .3, 1); --out: .15s ease; --move: .4s var(--ease) .1s; --in: .15s ease .45s; --rise: .6s var(--ease);
+  --face: 80px; --g: 24px; --cap: 80px; --w: calc(100vw - 48px); --pic: min(calc(var(--w) * .75), calc(100vh - 392px)); --pic: min(calc(var(--w) * .75), calc(100svh - 392px)); display: grid; row-gap: 32px; }
+.words { position: relative; padding-bottom: calc(var(--g) + var(--cap)); }
+
+/* The headline glides between its place under the headshot and its place above the caption */
+.lead { position: relative; transition: transform var(--move); }
+.s0 .lead { transform: translateY(calc((var(--face) + 24px + var(--g) + var(--cap) + 32px + var(--pic)) / 2)); }
+/* Both headlines sit in the same spot, so the spacing below them never changes */
+.heads { display: grid; }
+.claim, .end { grid-area: 1 / 1; font-size: 2rem; line-height: 40px; font-weight: 600; letter-spacing: -.01em; }
+.claim { text-wrap: balance; transition: opacity var(--in); }
+:is(.s3, .s4) .claim { opacity: 0; transition: opacity var(--out); }
+
+/* Text: leaves quickly, arrives softly */
+.hi, .cap { position: absolute; left: 0; }
+.hi, .cap, .end { opacity: 0; transition: opacity var(--out); }
+.hi.on, .cap.on, .end.on { opacity: 1; transition: opacity var(--in); }
+.hi { bottom: calc(100% + 24px); display: flex; align-items: center; gap: 12px; }
+.face { display: block; width: var(--face); height: var(--face); border-radius: 50%; object-fit: cover; cursor: url("../images/icons/sunglasses-cursor.png") 45 45, auto; }
+.hi h1 { font-size: 1.25rem; line-height: 28px; font-weight: 400; white-space: nowrap; }
+.cap { top: calc(100% + var(--g)); width: 100%; }
+.cap h3 { font-size: 1.25rem; line-height: 28px; font-weight: 600; }
+.cap p { margin-top: 4px; line-height: 24px; color: #63636e; text-wrap: balance; }
+.end { align-self: end; white-space: nowrap; }
+.last-line p { margin: 0; font: 600 1.25rem/28px var(--sans); color: inherit; }
+
+/* Photos rise into place */
+.show { position: relative; width: var(--w); height: var(--pic); }
+.pic { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 round 8px); transition: clip-path var(--rise); }
+.pic.later { clip-path: inset(100% 0 0 0 round 8px); }
+.pic.past { opacity: 0; transition: clip-path var(--rise), opacity 0s .6s; }
+/* Fourth scroll: the camera moves into the painting and finds Darek. The close-up is a sharp piece laid exactly over its own spot. */
+.world { position: absolute; left: 0; top: 0; aspect-ratio: 1600 / 1162; transform-origin: 0 0; --zoom: 1s; transition: transform var(--zoom) cubic-bezier(.65, 0, .15, 1); }
+.pic .world img { width: 100%; height: 100%; }
+.pic .world .me { position: absolute; }
+.s4 .last-line.on { transition-delay: .85s; } /* lands on the same millisecond as the camera */
+.flat { display: none; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+
+@media (min-width: 800px) {
+  .stage { --face: 120px; --cap: 60px; --w: min(calc(100vw - 192px), 560px); }
+  .claim, .end { font-size: 2.5rem; line-height: 48px; }
+  .cap h3, .last-line p { font-size: 1.5rem; line-height: 32px; }
+}
+/* Desktop, as drawn in Figma: words left (560), photo right (428 x 321), both on one center line */
+@media (min-width: 1080px) {
+  .stage { --g: 32px; --w: 428px; --pic: 321px; grid-template-columns: minmax(0, 560px) 428px; justify-content: space-between; align-items: center; column-gap: 32px; }
+  .words { padding: 0; }
+  .claim, .end { font-size: min(2.5rem, calc((100vw - 668px) / 14)); } /* narrow desktops: small enough to stay on two lines */
+  .lead { transform: translateY(calc((var(--g) + var(--cap)) / -2)); }
+  .s0 .lead { transform: translateY(calc((var(--face) + 24px) / 2)); }
+}
+
+/* Very short or heavily zoomed screens, or no JavaScript: nothing is pinned, everything simply follows in order */
+@media (max-height: 559px), (scripting: none) {
+  .scene, .pin { position: static; height: auto; }
+  .stage { --pic: calc(var(--w) * .75); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .words, .lead, .heads, .show { display: contents; }
+  .stage [data-s], .stage .claim { position: static; opacity: 1; transform: none; clip-path: none; order: var(--o); }
+  .flat { display: block; width: var(--w); height: auto; order: var(--o); border-radius: 8px; }
+  .stage .pic { position: relative; width: var(--w); height: var(--pic); border-radius: 8px; margin-bottom: 24px; }
+}
+
+.connect img { cursor: url("../images/icons/sunglasses-cursor.png") 45 45, auto; }
 
 /* Scrolling strip. js/site.js repeats the pictures so the loop has no gap. */
 .marquee { overflow: hidden; }
@@ -184,6 +249,7 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 /* ---------- Hover and press ---------- */
 @media (hover: hover) {
   .icon-button:hover, .menu a:hover, .desktop-menu a:hover, .case-studies-button:hover { background-color: var(--pink); }
+  .desktop-menu > a:hover, .case-studies-button:hover { background: none; box-shadow: inset 0 -3px 0 var(--pink); border-radius: 0; }
   .case-studies a:hover :is(strong, span) { color: #fff; }
   .menu-top:has(.close-menu:hover) { border-color: var(--pink); }
   .project:hover { transform: translate(-1px, -2px); box-shadow: 8px 12px 0 var(--shadow); }
@@ -195,8 +261,6 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1079px) {
-  .highlight { flex-direction: column; align-items: stretch; }
-  .highlight img { width: 100%; }
   .skills li { width: 220px; }
   .logos { flex-wrap: wrap; }
   .projects { grid-template-columns: 1fr; }
@@ -204,8 +268,6 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
   .together img { width: 420px; }
 }
 @media (max-width: 799px) {
-  .hello { flex-direction: column; }
-  .wrap > .tagline { margin: 72px 0 96px; }
   .skills .marquee-track, .skills ul { display: block; width: auto; }
   .skills li { width: auto; margin: 0 0 48px; }
   .skills li:last-child { margin-bottom: 0; }
