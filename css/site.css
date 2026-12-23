@@ -22,6 +22,7 @@
   --bar: 80px;      /* height of the black bar at the top */
 }
 @media (min-width: 800px) { :root { --gutter: 96px; } }
+@supports (height: 1svh) { :root { --bar: clamp(56px, 100svh * .13 - 4px, 80px); } }   /* slimmer on short screens: 56px up to 460px tall, 80px from about 650px */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -80,95 +81,102 @@ h4 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
 
 /* The opening (js/opening.js) */
 /* The header and the opening are pinned as one screen, and leave as one */
-.scene { height: calc(100vh + 240vh); height: calc(100svh + 240vh); }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; }
-.opening { width: 100%; max-width: 1280px; margin: 0 auto; flex: 1; min-height: 0; padding: 24px var(--gutter); display: flex; flex-direction: column; justify-content: center; }
-/* Four steps. .stage carries s0 to s4; anything with data-s is on, later or past. */
+.scene { --tall: 100vh; position: relative; height: calc(var(--tall) + 240vh); }
+@supports (height: 1svh) { .scene { --tall: 100svh; } }   /* the screen with the phone's address bar showing, so nothing moves when the bar shrinks */
+.pin { position: sticky; top: 0; height: var(--tall); display: flex; flex-direction: column; }
+/* While the page glides by touch, it stops at each picture: see js/opening.js */
+.scene i { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+.snapping { scroll-snap-type: y mandatory; }
+.pin .menu { max-height: var(--tall); overflow-y: auto; }   /* sideways phones: the menu scrolls, because the page behind it is held */
+
+/* One set of sizes for every device. They grow with the screen up to the largest size and shrink a little on small ones. */
+.opening {
+  --grow: clamp(0px, min(100vw, var(--tall)) - 500px, 160px);   /* 0 on phones, 160px on tablets and computers */
+  --gap: clamp(12px, var(--tall) * .05 - 10px, 24px);           /* headline to photo, and the space at the edges */
+  --near: calc(var(--gap) * 2 / 3);                             /* photo to caption: 16px */
+  --face: calc(80px + var(--grow) / 4);                         /* 80 to 120px */
+  --head: min(clamp(1.5rem, var(--tall) * .08 - 12px, 2rem + var(--grow) / 20), max(1.5rem, var(--text) / var(--fit)));             /* 32 to 40px */
+  --title: min(clamp(1.125rem, var(--tall) * .03 + 4px, 1.25rem + var(--grow) / 40), max(1.125rem, var(--text) / 14.5));            /* 20 to 24px */
+  --head-line: calc(var(--head) + 8px);
+  --title-line: calc(var(--title) + 8px);
+  --cap: calc(var(--title-line) + 4px + var(--gray) * 1.5rem);  /* room for a caption */
+  --lines: 3; --fit: 9.3; --gray: 2;                            /* lines of headline, how many letter heights wide it is, lines of gray text */
+  width: 100%; max-width: 1280px; margin: 0 auto; flex: 1; min-height: 0; padding: var(--gap) var(--gutter); display: flex; flex-direction: column; justify-content: center;
+}
+@media (min-width: 28.5em) { .opening { --gray: 1; } }
+@media (min-width: 31.25em) { .opening { --lines: 2; --fit: 14; } }
+
+/* Four steps. .stage carries s0 to s4; anything with data-s is on, later or past.
+   One timing for every device: things travel 0 to .6s, new text arrives .1 to .5s, and old text leaves in .15s if new words take its place, .35s if not.
+   --k is the pace: 1 is normal, smaller is faster. js/opening.js sets it from how quickly someone scrolls. */
 .stage {
-  /* Timing: old text leaves 0 to .15s, headline glides .1 to .5s, new text arrives .45 to .6s, photos rise 0 to .6s.
-     --k is the pace: 1 is normal, smaller is faster. js/opening.js sets it from how quickly someone scrolls. */
-  --k: 1;
-  --ease: cubic-bezier(.22, .8, .3, 1); --out: calc(.15s * var(--k)) ease; --move: calc(.4s * var(--k)) var(--ease) calc(.1s * var(--k));
-  --in: calc(.15s * var(--k)) ease calc(.45s * var(--k)); --rise: calc(.6s * var(--k)) var(--ease);
-  --face: 80px; --g: 24px; --cap: 80px; --w: calc(100vw - 48px); --pic: min(calc(var(--w) * .75), calc(100vh - 392px)); --pic: min(calc(var(--w) * .75), calc(100svh - 392px)); display: grid; row-gap: 32px; }
-.words { position: relative; padding-bottom: calc(var(--g) + var(--cap)); }
+  --k: 1; --ease: cubic-bezier(.22, .8, .3, 1);
+  --move: calc(.6s * var(--k)) var(--ease); --in: calc(.4s * var(--k)) ease calc(.1s * var(--k)); --out: calc(.15s * var(--k)) ease; --fade: calc(.35s * var(--k)) cubic-bezier(.33, .66, .33, 1);
+  display: grid; }
+.stage.still * { transition: none !important; }   /* while the screen is being turned or resized */
+.words { position: relative; }
 
-/* The headline glides between its place under the headshot and its place above the caption */
+/* The headline and headshot start in the middle of the screen, then travel up together */
 .lead { position: relative; transition: transform var(--move); }
-.s0 .lead { transform: translateY(calc((var(--face) + 24px + var(--g) + var(--cap) + 32px + var(--pic)) / 2)); }
-/* Both headlines sit in the same spot, so the spacing below them never changes */
-.heads { display: grid; }
-.claim, .end { grid-area: 1 / 1; font-size: 2rem; line-height: 40px; font-weight: 600; letter-spacing: -.01em; }
-.claim { text-wrap: balance; transition: opacity var(--in); }
-@media (min-width: 1080px) { :is(.s3, .s4) .claim { opacity: 0; transition: opacity var(--out); } }
-
-/* Text: leaves quickly, arrives softly */
-.hi, .cap { position: absolute; left: 0; }
-.hi, .cap, .end { opacity: 0; transition: opacity var(--out); }
-.hi.on, .cap.on, .end.on { opacity: 1; transition: opacity var(--in); }
-.hi { bottom: calc(100% + 24px); display: flex; align-items: center; gap: 12px; }
+.s0 .lead { transform: translateY(var(--drop)); }
+.claim { font-size: var(--head); line-height: var(--head-line); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.hi { position: absolute; left: 0; bottom: calc(100% + 24px); display: flex; align-items: center; gap: 12px; opacity: 0; transition: opacity var(--fade); }
+.hi h1 { font-size: 1.25rem; line-height: 1.4; font-weight: 400; white-space: nowrap; }
 .face { display: block; width: var(--face); height: var(--face); border-radius: 50%; object-fit: cover; cursor: url("../images/icons/sunglasses-cursor.png") 45 45, auto; }
-.hi h1 { font-size: 1.25rem; line-height: 28px; font-weight: 400; white-space: nowrap; }
-.cap { top: calc(100% + var(--g)); width: 100%; }
-.cap h3 { font-size: 1.25rem; line-height: 28px; font-weight: 600; }
-.cap p { margin-top: 4px; line-height: 24px; color: #63636e; }
-.end { align-self: end; white-space: nowrap; }
-.last-line p { margin: 0; font: 600 1.25rem/28px var(--sans); color: inherit; }
+
+/* Captions fade in and out in place */
+.cap { position: absolute; left: 0; top: var(--at); width: 100%; opacity: 0; transition: opacity var(--out); }
+.hi.on, .cap.on { opacity: 1; transition: opacity var(--in); }
+.last-line.on { transition: opacity calc(.6s * var(--k)) ease calc(.2s * var(--k)); }
+.cap h3, .last-line p { font: 600 var(--title)/var(--title-line) var(--sans); }
+.cap h3 + p { margin-top: 4px; line-height: 1.5; color: #63636e; }
 
 /* Photos rise into place */
 .show { position: relative; width: var(--w); height: var(--pic); }
-.pic { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 round 8px); transition: clip-path var(--rise); }
-.pic.later { clip-path: inset(100% 0 0 0 round 8px); }
-.pic.past { opacity: 0; transition: clip-path var(--rise), opacity 0s calc(.6s * var(--k)); }
-/* Fourth scroll: the camera moves into the painting and finds Darek. The close-up is a sharp piece laid exactly over its own spot. */
-.world { position: absolute; left: 0; top: 0; aspect-ratio: 1600 / 1162; transform-origin: 0 0; --zoom: calc(1s * var(--k)); transition: transform var(--zoom) cubic-bezier(.65, 0, .15, 1); }
-.pic .world img { width: 100%; height: 100%; }
-.pic .world .me { position: absolute; }
-.s4 .last-line.on { transition-delay: calc(.85s * var(--k)); } /* lands on the same millisecond as the camera */
-.flat { display: none; }
+.pic { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0px 0 0 0 round 8px); transition: clip-path var(--move); }
+.pic.later { clip-path: inset(var(--pic) 0 0 0 round 8px); }
+.pic.past { opacity: 0; transition: clip-path var(--move), opacity 0s calc(.6s * var(--k)); }
+/* The first photo starts at least as far down as the headline, so it never touches the words. Going back, it fades as it closes. */
+:where(.s0) .pic.later { clip-path: inset(max(var(--pic), var(--drop)) 0 0 0 round 8px); opacity: 0; transition: clip-path var(--move), opacity calc(.3s * var(--k)) ease; }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+/* Fourth scroll: the camera moves into the painting and finds Darek. The close-up is a sharp piece laid exactly over its own spot. */
+.world { position: absolute; left: 0; top: 0; aspect-ratio: 1600 / 1162; transform-origin: 0 0; transition: transform calc(1s * var(--k)) cubic-bezier(.65, 0, .15, 1); }
+.world .me { position: absolute; }
+.flat { display: none; }
 
-@media (min-width: 800px) {
-  .stage { --face: 120px; --cap: 60px; --w: min(calc(100vw - 192px), 560px); }
-  .claim, .end { font-size: 2.5rem; line-height: 48px; }
-  .cap h3, .last-line p { font-size: 1.5rem; line-height: 32px; }
-}
-/* Phones and tablets, one column: headline, photo, then the caption below the photo.
-   The headline stays put, and "I'm ready for a new adventure" becomes a caption, the same size as "Where will I wind up next?" */
-@media (max-width: 1079px) {
-  .stage { --under: calc(100% + 24px + var(--pic) + 16px); --line: 28px; --title: min(1.25rem, calc((100vw - 48px) / 14.5)); row-gap: 24px; padding-bottom: calc(16px + var(--cap)); }
-  .words { padding-bottom: 0; }
-  .s0 .lead { transform: translateY(calc((var(--face) + 64px + var(--pic) + var(--cap)) / 2)); }
-  .cap { top: var(--under); }
-  .end { position: absolute; left: 0; top: var(--under); letter-spacing: 0; }
-  .end br { display: none; }
-  .last-line { top: calc(var(--under) + var(--line) + 4px); }
-  .last-line p { white-space: nowrap; }
-  .end, .last-line p { font-size: var(--title); line-height: var(--line); }
-}
-@media (min-width: 800px) and (max-width: 1079px) { .stage { --cap: 68px; --line: 32px; --title: 1.5rem; } }
-/* Desktop, as drawn in Figma: words left (560), photo right (428 x 321), both on one center line */
-@media (min-width: 1080px) {
-  .stage { --g: 32px; --w: 428px; --pic: 321px; grid-template-columns: minmax(0, 560px) 428px; justify-content: space-between; align-items: center; column-gap: 32px; }
-  .words { padding: 0; }
-  .claim, .end { font-size: min(2.5rem, calc((100vw - 668px) / 14)); } /* narrow desktops: small enough to stay on two lines */
-  .lead { transform: translateY(calc((var(--g) + var(--cap)) / -2)); }
-  .s0 .lead { transform: translateY(calc((var(--face) + 24px) / 2)); }
-}
+/* One column: headline, photo, caption. The photo is always 4:3, and gets smaller when the screen runs out of height. */
+.opening { --text: calc(100vw - 2 * var(--gutter)); --pic: calc(var(--w) * .75);
+  --w: min(var(--text), 560px, (var(--tall) - var(--bar) - 3 * var(--gap) - var(--near) - var(--lines) * var(--head-line) - var(--cap)) / .75);
+  --at: calc(100% + var(--gap) + var(--pic) + var(--near)); --drop: calc((var(--face) + 24px + var(--gap) + var(--pic) + var(--near) + var(--cap)) / 2); }
+.stage { row-gap: var(--gap); padding-bottom: calc(var(--near) + var(--cap)); }
+.s0 .cap { transition: opacity var(--fade); }
 
-/* Very short or heavily zoomed screens, or no JavaScript: nothing is pinned, everything simply follows in order */
-@media (max-height: 539px), (min-width: 800px) and (max-height: 559px), (scripting: none) {
+/* Two columns, computers and sideways phones and tablets: words left, photo right, both on one center line */
+@media (min-width: 67.5em), (min-width: 35em) and (max-height: 37.49em), (min-width: 60em) and (min-aspect-ratio: 4/3) {
+  .opening { --w: min(428px, 100vw - 2 * var(--gutter) - 288px, (var(--tall) - var(--bar) - 2 * var(--gap)) / .75);
+    --text: min(100vw - 2 * var(--gutter) - var(--w) - var(--between), 560px); --between: 48px; --fit: 14; --beside: calc(var(--gap) * 4 / 3);
+    --at: calc(100% - var(--cap)); --drop: calc((var(--face) + 24px + var(--beside) + var(--cap)) / 2); }
+  .stage { grid-template-columns: var(--text) var(--w); justify-content: space-between; align-items: center; padding-bottom: 0; }
+  .words { padding-bottom: calc(var(--beside) + var(--cap)); transition: transform var(--move); }
+  .s0 .words { transform: translateY(var(--drop)); }             /* the caption sits right under the headline, so they travel together */
+  .s0 .lead { transform: none; }
+}
+@media (min-width: 35em) and (max-width: 67.49em) and (max-height: 37.49em) { .opening { --gray: 2; --between: 24px; } }
+@media (min-width: 60em) and (max-width: 67.49em) and (min-height: 37.5em) and (min-aspect-ratio: 4/3) { .opening { --lines: 3; --fit: 9.3; --gray: 2; } }
+
+/* Extremely short screens, enlarged text on small ones, or no JavaScript: nothing is pinned, everything simply follows in order, 48px apart */
+@media (max-width: 34.99em) and (max-height: 24.99em), (max-height: 18.74em), (scripting: none) {
   .scene, .pin { position: static; height: auto; }
-  .stage { --pic: calc(var(--w) * .75); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 0; }
-  .words, .lead, .heads, .show { display: contents; }
-  .stage [data-s], .stage .claim { position: static; opacity: 1; transform: none; clip-path: none; order: var(--o); }
-  .stage .claim { margin-bottom: 8px; }
-  .stage .end { align-self: flex-start; font: 600 1.25rem/28px var(--sans); white-space: normal; }
-  .stage :is(.cap, .end) { width: auto; margin-bottom: 32px; }
+  .opening { --text: calc(100vw - 2 * var(--gutter)); --w: min(var(--text), 560px); padding-block: 48px; }
+  .stage { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 0; }
+  .words, .lead, .show { display: contents; }
+  .stage :is([data-s], .claim, .flat) { position: static; order: var(--o); opacity: 1; clip-path: none; }
+  .stage :is(.hi, .claim, .cap) { margin-bottom: 32px; }
+  .stage .last-line { margin-bottom: 0; }
+  .hi h1 { white-space: normal; }
+  .stage .pic, .flat { display: block; position: relative; width: var(--w); height: var(--pic); border-radius: 8px; }
   .stage .world { width: 100% !important; height: 100%; aspect-ratio: auto; transform: none !important; }
   .stage .me { display: none; }                  /* the close-up follows as its own picture */
-  .flat { display: block; width: var(--w); height: auto; order: var(--o); border-radius: 8px; }
-  .stage .pic { position: relative; width: var(--w); height: var(--pic); border-radius: 8px; }
 }
 
 .connect img { cursor: url("../images/icons/sunglasses-cursor.png") 45 45, auto; }
